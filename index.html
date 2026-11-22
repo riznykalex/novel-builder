@@ -3,79 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <title>Visual Novel Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/blockly/blockly_compressed.js"></script>
 <script src="https://unpkg.com/blockly/msg/uk.js"></script>
 <style>
   :root {
-    --bg: #12111a;
-    --surface: #1c1b27;
-    --panel: #22213a;
-    --border: #35345a;
-    --accent: #7c6af7;
-    --accent2: #f76a8c;
-    --text: #e8e6ff;
-    --muted: #888;
-    --btn-bg: #2a2940;
-    --btn-hover: #3a3860;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --panel: #273449;
+    --border: #334155;
+    --accent: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --accent2: #ec4899;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --btn-bg: #334155;
+    --btn-hover: #475569;
+    --textbox-bg: rgba(15, 23, 42, 0.88);
+    --textbox-border: rgba(255, 255, 255, 0.1);
+    --choice-bg: rgba(30, 41, 59, 0.82);
+    --choice-hover: rgba(71, 85, 105, 0.94);
+    --choice-border: rgba(255, 255, 255, 0.16);
+    --preview-bg: #000000;
+    --toast-bg: rgba(15, 23, 42, 0.94);
+    --modal-backdrop: rgba(15, 23, 42, 0.78);
+    --shadow: rgba(0, 0, 0, 0.28);
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --panel: #ffffff;
+    --border: #cbd5e1;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --accent2: #db2777;
+    --text: #0f172a;
+    --muted: #64748b;
+    --btn-bg: #f8fafc;
+    --btn-hover: #e2e8f0;
+    --textbox-bg: rgba(255, 255, 255, 0.92);
+    --textbox-border: rgba(15, 23, 42, 0.1);
+    --choice-bg: rgba(255, 255, 255, 0.9);
+    --choice-hover: rgba(241, 245, 249, 0.98);
+    --choice-border: rgba(15, 23, 42, 0.15);
+    --preview-bg: #e2e8f0;
+    --toast-bg: rgba(15, 23, 42, 0.92);
+    --modal-backdrop: rgba(15, 23, 42, 0.45);
+    --shadow: rgba(15, 23, 42, 0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     display: flex; flex-direction: column; height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
     background: var(--bg); color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
   }
 
   /* ── TOOLBAR ── */
   #toolbar {
     background: var(--surface);
-    padding: 8px 14px;
+    padding: 10px 16px;
     display: flex; gap: 8px; align-items: center;
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 12px var(--shadow);
+    z-index: 10;
     flex-wrap: wrap;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
   #toolbar .logo {
-    font-size: 1em; font-weight: 700;
-    color: var(--accent); margin-right: 8px; letter-spacing: .5px;
+    font-size: 1.1em; font-weight: 800;
+    color: var(--accent); margin-right: 8px; letter-spacing: .3px;
   }
   #toolbar button {
     padding: 7px 14px; background: var(--btn-bg);
     color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; cursor: pointer; font-size: .85em;
-    transition: background .15s, border-color .15s;
+    border-radius: 9px; cursor: pointer; font-size: .88em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all .18s ease;
   }
-  #toolbar button:hover { background: var(--btn-hover); border-color: var(--accent); }
-  #toolbar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  #toolbar button.primary:hover { background: #6b5ae0; }
+  #toolbar button:hover {
+    background: var(--btn-hover);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  #toolbar button.primary {
+    background: linear-gradient(135deg, var(--accent), #6d28d9);
+    border-color: transparent; color: #fff;
+  }
+  #toolbar button.primary:hover {
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+  }
 
   /* ── MAIN LAYOUT ── */
   #main { display: flex; flex: 1; overflow: hidden; }
   #blocklyDiv { width: 55%; height: 100%; border-right: 1px solid var(--border); }
 
+  /* ── BLOCKLY CUSTOM STYLING ── */
+  .blocklyToolboxDiv {
+    padding: 8px 6px !important;
+    border-right: 1px solid var(--border);
+  }
+  .blocklyTreeRow {
+    height: 36px !important;
+    line-height: 36px !important;
+    margin: 4px 4px !important;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .blocklyTreeRow:hover {
+    transform: translateX(2px);
+  }
+  .blocklyTreeLabel {
+    font-family: 'Nunito', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+  }
+  .blocklyText, .blocklyHtmlInput {
+    font-family: 'Nunito', sans-serif !important;
+  }
+  .blocklyFlyoutBackground {
+    fill-opacity: 0.96 !important;
+  }
+
   /* ── PREVIEW ── */
   #preview {
     width: 45%; position: relative;
-    background: #000; display: flex;
+    background: var(--preview-bg); display: flex;
     flex-direction: column; overflow: hidden;
     justify-content: flex-end;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.35);
+    transition: background 0.25s ease;
   }
   #background {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
-    transition: background-image .3s;
+    transition: background-image .4s ease-in-out;
   }
   #bg-placeholder {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
     flex-direction: column; gap: 8px;
-    color: #333; font-size: .85em;
+    color: var(--muted); font-size: .95em; font-weight: 600;
     pointer-events: none;
   }
-  #bg-placeholder .icon { font-size: 2.5em; }
-
-
-
+  #bg-placeholder .icon { font-size: 2.8em; }
 
   #slots {
     flex: 1;
@@ -97,40 +172,49 @@
     transform: translateX(-50%);
     max-width: 100%; max-height: 100%;
     object-fit: contain; display: block;
+    animation: fadeUp 0.35s ease-out forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
   }
 
   /* textbox — завжди внизу */
   #textbox {
     position: relative; z-index: 2;
-    background: linear-gradient(180deg, rgba(18,17,26,0) 0%, rgba(18,17,26,.97) 18px);
-    padding: 16px 18px 14px;
-    min-height: 160px; display: flex; flex-direction: column;
+    background: var(--textbox-bg);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--textbox-border);
+    padding: 18px 22px 16px;
+    min-height: 165px; display: flex; flex-direction: column;
     flex-shrink: 0;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
   #speaker {
-    font-weight: 700; font-size: .9em;
+    font-weight: 800; font-size: .95em;
     color: var(--accent); margin-bottom: 6px;
-    min-height: 18px; letter-spacing: .3px;
+    min-height: 20px; letter-spacing: .3px;
   }
   #text {
-    font-size: 1em; line-height: 1.6;
+    font-size: 1.02em; line-height: 1.6;
     min-height: 60px; color: var(--text);
   }
   #nextBtn {
-    align-self: flex-end; margin-top: 10px;
+    align-self: flex-end; margin-top: 12px;
     padding: 8px 22px; background: var(--accent);
-    color: #fff; border: none; border-radius: 6px;
-    cursor: pointer; font-size: .9em;
-    transition: background .15s;
+    color: #fff; border: none; border-radius: 9px;
+    cursor: pointer; font-size: .92em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all .18s ease;
   }
-  #nextBtn:hover { background: #6b5ae0; }
+  #nextBtn:hover { background: var(--accent-hover); transform: translateX(3px); }
 
   /* choices — поверх усього, по центру сцени (над слотами) */
   #choices {
     display: none;
     position: absolute; z-index: 20;
     top: 0; left: 0; right: 0;
-    bottom: 160px;
+    bottom: 165px;
     align-items: center;
     justify-content: center;
     flex-direction: column; gap: 10px;
@@ -138,55 +222,69 @@
   }
   #choices.visible { display: flex; }
   #choices button {
-    padding: 12px 18px; background: rgba(28,27,39,.92);
-    color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; cursor: pointer; text-align: center;
-    font-size: .95em; transition: background .15s, border-color .15s;
-    backdrop-filter: blur(4px);
+    padding: 12px 20px; background: var(--choice-bg);
+    color: var(--text); border: 1px solid var(--choice-border);
+    border-radius: 12px; cursor: pointer; text-align: center;
+    font-size: .98em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all .18s ease;
+    backdrop-filter: blur(10px);
+    min-width: 55%;
+    box-shadow: 0 4px 12px var(--shadow);
   }
-  #choices button:hover { background: var(--btn-hover); border-color: var(--accent2); color: var(--accent2); }
+  #choices button:hover {
+    background: var(--choice-hover);
+    border-color: var(--accent2);
+    color: var(--accent2);
+    transform: translateY(-2px);
+  }
 
   /* status bar */
   #statusBar {
     background: var(--surface); border-top: 1px solid var(--border);
-    padding: 5px 14px; font-size: .75em; color: var(--muted);
-    display: flex; gap: 20px; flex-wrap: wrap;
+    padding: 6px 16px; font-size: .8em; color: var(--muted);
+    display: flex; gap: 20px; flex-wrap: wrap; font-weight: 700;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
   #statusBar span b { color: var(--accent); }
 
   /* toast */
   #toast {
-    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-    background: #333; color: #fff; padding: 10px 20px;
-    border-radius: 8px; font-size: .85em;
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    background: var(--toast-bg); color: #fff; padding: 10px 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px; font-size: .88em; font-weight: 600;
     opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   }
   #toast.show { opacity: 1; }
 
   /* demo modal */
   #demoModal {
     display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.7); z-index: 100;
+    background: var(--modal-backdrop); z-index: 100;
     align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
   }
   #demoModal.open { display: flex; }
   #demoBox {
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; padding: 28px 32px; max-width: 420px; width: 90%;
-    text-align: center;
+    border-radius: 16px; padding: 28px 32px; max-width: 420px; width: 90%;
+    text-align: center; box-shadow: 0 12px 32px var(--shadow);
   }
-  #demoBox h2 { margin-bottom: 10px; color: var(--accent); font-size: 1.2em; }
-  #demoBox p  { color: var(--muted); font-size: .9em; margin-bottom: 20px; line-height: 1.5; }
+  #demoBox h2 { margin-bottom: 10px; color: var(--accent); font-size: 1.3em; }
+  #demoBox p  { color: var(--muted); font-size: .95em; margin-bottom: 22px; line-height: 1.5; }
   #demoBox button {
     padding: 10px 24px; margin: 5px;
-    border-radius: 7px; border: 1px solid var(--border);
-    cursor: pointer; font-size: .9em;
+    border-radius: 10px; border: 1px solid var(--border);
+    cursor: pointer; font-size: .92em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
     background: var(--btn-bg); color: var(--text);
-    transition: background .15s;
+    transition: all .18s ease;
   }
   #demoBox button.ok { background: var(--accent); border-color: var(--accent); color: #fff; }
-  #demoBox button.ok:hover { background: #6b5ae0; }
-  #demoBox button:hover { background: var(--btn-hover); }
+  #demoBox button.ok:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  #demoBox button:hover:not(.ok) { background: var(--btn-hover); transform: translateY(-1px); }
 </style>
 </head>
 <body>
@@ -198,7 +296,8 @@
   <button onclick="loadProject()">📂 Завантажити</button>
   <button onclick="loadDemo()">🎓 Демо</button>
   <button onclick="clearWorkspace()">🗑 Очистити</button>
-  <button onclick="exportGame()" style="margin-left:auto;">📤 Експорт гри</button>
+  <button id="themeBtn" onclick="toggleTheme()" style="margin-left:auto;">☀️ Світла тема</button>
+  <button onclick="exportGame()">📤 Експорт гри</button>
 </div>
 
 <div id="main">
@@ -256,6 +355,9 @@ let waitingForUser = false;
 // imageData store: blockId → dataURL  (survives serialisation)
 let imageStore = {};
 
+// Theme state
+let currentTheme = localStorage.getItem('vn_theme') || 'dark';
+
 // ══════════════════════════════════════════════════════════════
 // BLOCK DEFINITIONS
 // ══════════════════════════════════════════════════════════════
@@ -265,7 +367,7 @@ Blockly.Blocks['start_scene'] = {
         .appendField("🎬 СЦЕНА")
         .appendField(new Blockly.FieldTextInput("Початок"), "NAME");
     this.setNextStatement(true);
-    this.setColour(160);
+    this.setColour("#10b981");
     this.setTooltip("Починає нову сцену. Перша сцена запуститься першою.");
   }
 };
@@ -276,7 +378,7 @@ Blockly.Blocks['set_background'] = {
         .appendField("🖼 Фон:")
         .appendField(new Blockly.FieldTextInput("натисни для завантаження"), "LABEL");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(20);
+    this.setColour("#f59e0b");
     this.setTooltip("Натисніть на блок, щоб завантажити фонове зображення.");
   }
 };
@@ -291,7 +393,7 @@ Blockly.Blocks['show_image'] = {
           ["зліва","left"], ["справа","right"], ["по центру","center"]
         ]), "POSITION");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(60);
+    this.setColour("#eab308");
     this.setTooltip("Натисніть на блок, щоб завантажити зображення. Кілька блоків в одному слоті накладаються поверх одне одного.");
   }
 };
@@ -300,7 +402,7 @@ Blockly.Blocks['hide_characters'] = {
   init() {
     this.appendDummyInput().appendField("🚫 Прибрати всіх персонажів");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(60);
+    this.setColour("#eab308");
     this.setTooltip("Видаляє усіх персонажів з екрану.");
   }
 };
@@ -315,7 +417,7 @@ Blockly.Blocks['display_text'] = {
         .appendField("   Текст:")
         .appendField(new Blockly.FieldTextInput("Привіт!"), "TEXT");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(230);
+    this.setColour("#3b82f6");
     this.setTooltip("Показує репліку. Поле 'Мовець' можна залишити порожнім.");
   }
 };
@@ -328,7 +430,7 @@ Blockly.Blocks['set_variable'] = {
         .appendField("=")
         .appendField(new Blockly.FieldNumber(100, -9999, 9999), "VALUE");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(300);
+    this.setColour("#a855f7");
     this.setTooltip("Встановлює значення змінної.");
   }
 };
@@ -342,7 +444,7 @@ Blockly.Blocks['change_variable'] = {
         .appendField("=")
         .appendField(new Blockly.FieldNumber(10, 0, 9999), "VALUE");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(300);
+    this.setColour("#a855f7");
     this.setTooltip("Збільшує або зменшує значення змінної.");
   }
 };
@@ -365,7 +467,7 @@ Blockly.Blocks['if_show_text'] = {
         .appendField("   Фраза:")
         .appendField(new Blockly.FieldTextInput("Ти виглядаєш погано..."), "TEXT");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(0);
+    this.setColour("#ef4444");
     this.setTooltip("Якщо умова виконується — показує текст. Інакше пропускає.");
   }
 };
@@ -385,7 +487,7 @@ Blockly.Blocks['if_go_to_scene'] = {
         .appendField("   Назва сцени:")
         .appendField(new Blockly.FieldTextInput("Кінець"), "TARGET");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(0);
+    this.setColour("#ef4444");
     this.setTooltip("Якщо умова виконується — переходить до сцени. Інакше продовжує далі.");
   }
 };
@@ -395,7 +497,7 @@ Blockly.Blocks['choice'] = {
     this.appendDummyInput().appendField("🔀 Вибір гравця");
     this.appendStatementInput("OPTIONS").appendField("варіанти:");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(120);
+    this.setColour("#ec4899");
     this.setTooltip("Показує кнопки вибору. Після вибору переходить до сцени.");
   }
 };
@@ -408,7 +510,7 @@ Blockly.Blocks['choice_option'] = {
         .appendField('" → сцена:')
         .appendField(new Blockly.FieldTextInput("Вулиця"), "TARGET");
     this.setPreviousStatement(true); this.setNextStatement(true);
-    this.setColour(140);
+    this.setColour("#f43f5e");
     this.setTooltip("Один варіант вибору — куди перейти після нього.");
   }
 };
@@ -419,7 +521,7 @@ Blockly.Blocks['go_to_scene'] = {
         .appendField("➡ Перейти до сцени")
         .appendField(new Blockly.FieldTextInput("Вулиця"), "NAME");
     this.setPreviousStatement(true);
-    this.setColour(200);
+    this.setColour("#06b6d4");
     this.setTooltip("Переходить до іншої сцени. Блоки після цього не виконуються.");
   }
 };
@@ -430,27 +532,27 @@ Blockly.Blocks['go_to_scene'] = {
 const toolbox = {
   kind: "categoryToolbox",
   contents: [
-    { kind:"category", name:"🎬 Сцени",    colour:"160", contents:[
+    { kind:"category", name:"🎬 Сцени",    colour:"#10b981", contents:[
       { kind:"block", type:"start_scene" },
       { kind:"block", type:"go_to_scene" }
     ]},
-    { kind:"category", name:"🖼 Вигляд",   colour:"20",  contents:[
+    { kind:"category", name:"🖼 Вигляд",   colour:"#f59e0b",  contents:[
       { kind:"block", type:"set_background" },
       { kind:"block", type:"show_image"     },
       { kind:"block", type:"hide_characters"}
     ]},
-    { kind:"category", name:"💬 Текст",    colour:"230", contents:[
+    { kind:"category", name:"💬 Текст",    colour:"#3b82f6", contents:[
       { kind:"block", type:"display_text" }
     ]},
-    { kind:"category", name:"📦 Змінні",   colour:"300", contents:[
+    { kind:"category", name:"📦 Змінні",   colour:"#a855f7", contents:[
       { kind:"block", type:"set_variable"    },
       { kind:"block", type:"change_variable" }
     ]},
-    { kind:"category", name:"❓ Логіка",   colour:"0",   contents:[
+    { kind:"category", name:"❓ Логіка",   colour:"#ef4444",   contents:[
       { kind:"block", type:"if_show_text"   },
       { kind:"block", type:"if_go_to_scene" }
     ]},
-    { kind:"category", name:"🔀 Вибір",    colour:"120", contents:[
+    { kind:"category", name:"🔀 Вибір",    colour:"#ec4899", contents:[
       { kind:"block", type:"choice"        },
       { kind:"block", type:"choice_option" }
     ]}
@@ -458,26 +560,81 @@ const toolbox = {
 };
 
 // ══════════════════════════════════════════════════════════════
+// BLOCKLY THEMES (DARK / LIGHT)
+// ══════════════════════════════════════════════════════════════
+const blocklyFont = {
+  family: 'Nunito, sans-serif',
+  weight: '700',
+  size: 12
+};
+
+const vnDarkTheme = Blockly.Theme.defineTheme('vnDark', {
+  base: Blockly.Themes.Zelos,
+  fontStyle: blocklyFont,
+  componentStyles: {
+    workspaceBackgroundColour: '#0f172a',
+    toolboxBackgroundColour:   '#1e293b',
+    toolboxForegroundColour:   '#f8fafc',
+    flyoutBackgroundColour:    '#1e293b',
+    flyoutForegroundColour:    '#f8fafc',
+    flyoutOpacity: 0.96,
+    scrollbarColour: '#475569',
+    scrollbarOpacity: 0.5,
+    insertionMarkerColour: '#8b5cf6',
+    insertionMarkerOpacity: 0.4
+  }
+});
+
+const vnLightTheme = Blockly.Theme.defineTheme('vnLight', {
+  base: Blockly.Themes.Zelos,
+  fontStyle: blocklyFont,
+  componentStyles: {
+    workspaceBackgroundColour: '#f8fafc',
+    toolboxBackgroundColour:   '#ffffff',
+    toolboxForegroundColour:   '#0f172a',
+    flyoutBackgroundColour:    '#f1f5f9',
+    flyoutForegroundColour:    '#0f172a',
+    flyoutOpacity: 0.96,
+    scrollbarColour: '#cbd5e1',
+    scrollbarOpacity: 0.8,
+    insertionMarkerColour: '#7c3aed',
+    insertionMarkerOpacity: 0.4
+  }
+});
+
+function applyTheme(themeName) {
+  currentTheme = themeName;
+  localStorage.setItem('vn_theme', themeName);
+  const btn = document.getElementById('themeBtn');
+  if (themeName === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    if (btn) btn.textContent = '🌙 Темна тема';
+    if (workspace) workspace.setTheme(vnLightTheme);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    if (btn) btn.textContent = '☀️ Світла тема';
+    if (workspace) workspace.setTheme(vnDarkTheme);
+  }
+}
+
+function toggleTheme() {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
+
+// ══════════════════════════════════════════════════════════════
 // INIT WORKSPACE
 // ══════════════════════════════════════════════════════════════
 workspace = Blockly.inject('blocklyDiv', {
+  renderer: 'zelos',
   toolbox,
   trashcan: true,
-  zoom: { controls: true, wheel: true },
+  grid: { spacing: 24, length: 2, colour: '#64748b', snap: true },
+  zoom: { controls: true, wheel: true, startScale: 0.95 },
   scrollbars: true,
-  theme: Blockly.Theme.defineTheme('dark', {
-    base: Blockly.Themes.Classic,
-    componentStyles: {
-      workspaceBackgroundColour: '#12111a',
-      toolboxBackgroundColour:   '#1c1b27',
-      toolboxForegroundColour:   '#e8e6ff',
-      flyoutBackgroundColour:    '#1c1b27',
-      flyoutForegroundColour:    '#e8e6ff',
-      flyoutOpacity: 1,
-      scrollbarOpacity: .4,
-    }
-  })
+  theme: currentTheme === 'light' ? vnLightTheme : vnDarkTheme
 });
+
+applyTheme(currentTheme);
 
 // ══════════════════════════════════════════════════════════════
 // IMAGE UPLOAD via Cloudflare Worker
