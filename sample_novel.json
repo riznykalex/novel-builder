@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "timestamp": "2026-05-01T22:24:06.922Z",
+  "timestamp": "2026-11-22T10:25:39.170Z",
   "workspace": {
     "blocks": {
       "languageVersion": 0,
@@ -8,8 +8,8 @@
         {
           "type": "start_scene",
           "id": "9HYY)A^GckVniV|w8C+f",
-          "x": -388,
-          "y": -178,
+          "x": -1068,
+          "y": -732,
           "fields": {
             "NAME": "Початок"
           },
@@ -145,8 +145,8 @@
         {
           "type": "start_scene",
           "id": "V;JPL:o]HiAt].;`|dol",
-          "x": -832,
-          "y": 351,
+          "x": -300,
+          "y": -756,
           "fields": {
             "NAME": "Вибір 1"
           },
@@ -211,8 +211,8 @@
         {
           "type": "start_scene",
           "id": "$wy?!T#CfpvFUq-Y~j|m",
-          "x": -342,
-          "y": 650,
+          "x": -1020,
+          "y": 372,
           "fields": {
             "NAME": "Ризикований підйом"
           },
@@ -319,8 +319,8 @@
         {
           "type": "start_scene",
           "id": "3xzd5bOfAXoXMHVY3WiP",
-          "x": 128,
-          "y": 640,
+          "x": 156,
+          "y": 420,
           "fields": {
             "NAME": "Пошуки інструментів"
           },
@@ -405,8 +405,8 @@
         {
           "type": "start_scene",
           "id": "MV}%N_x=^N}IyA6ZJQ{q",
-          "x": 181,
-          "y": 1027,
+          "x": 396,
+          "y": -252,
           "fields": {
             "NAME": "Спасли з драбиною"
           },
@@ -502,8 +502,8 @@
         {
           "type": "start_scene",
           "id": "+Lrv4yH.xHe|LKiitUs*",
-          "x": -334,
-          "y": 1080,
+          "x": -444,
+          "y": 468,
           "fields": {
             "NAME": "Спасли самі"
           },
@@ -598,8 +598,8 @@
         {
           "type": "start_scene",
           "id": "y`.U/*CNpM8XK1$%/vdl",
-          "x": -845,
-          "y": 630,
+          "x": -300,
+          "y": -276,
           "fields": {
             "NAME": "Хитрість"
           },
@@ -729,6 +729,7 @@
     "UR_:2OqJwl6~%63eY0zm": "https://i.ibb.co/sdvB1zSz/d10cb41c1897.png",
     "8N6XaXu/RuXYelb+mHqn": "https://i.ibb.co/6JHfQH4j/7379ea02f335.png",
     "gV(YWx]^S^igkG;%.f*?": "https://i.ibb.co/Y4bJVfLT/41f0bce3b188.png",
-    "bStc{%,pcnVSnMGI,nOY": "https://i.ibb.co/Nd6Hm8j1/21397ab9c192.png"
+    "bStc{%,pcnVSnMGI,nOY": "https://i.ibb.co/Nd6Hm8j1/21397ab9c192.png",
+    "xInklhN7!L#S40!SWk@?": "https://i.ibb.co/sdvB1zSz/d10cb41c1897.png"
   }
 }
