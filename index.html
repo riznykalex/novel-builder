@@ -492,6 +492,22 @@ Blockly.Blocks['if_go_to_scene'] = {
   }
 };
 
+// 🔁 Повторити [N] разів
+Blockly.Blocks['repeat_times'] = {
+  init() {
+    this.appendDummyInput()
+        .appendField("🔁 Повторити")
+        .appendField(new Blockly.FieldNumber(3, 1, 100), "TIMES")
+        .appendField("разів");
+    this.appendStatementInput("DO")
+        .appendField("виконати:");
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+    this.setColour("#ef4444");
+    this.setTooltip("Повторює вкладені блоки вказану кількість разів (від 1 до 100).");
+  }
+};
+
 Blockly.Blocks['choice'] = {
   init() {
     this.appendDummyInput().appendField("🔀 Вибір гравця");
@@ -550,7 +566,8 @@ const toolbox = {
     ]},
     { kind:"category", name:"❓ Логіка",   colour:"#ef4444",   contents:[
       { kind:"block", type:"if_show_text"   },
-      { kind:"block", type:"if_go_to_scene" }
+      { kind:"block", type:"if_go_to_scene" },
+      { kind:"block", type:"repeat_times"   }
     ]},
     { kind:"category", name:"🔀 Вибір",    colour:"#ec4899", contents:[
       { kind:"block", type:"choice"        },
@@ -898,6 +915,24 @@ function executeBlock(block) {
       return false;
     }
 
+    case "repeat_times": {
+      const times = Math.max(0, Math.min(100, Math.floor(Number(block.getFieldValue("TIMES")) || 0)));
+      const body = [];
+      let cur = block.getInputTargetBlock("DO");
+      while (cur) {
+        body.push(cur);
+        cur = cur.getNextBlock();
+      }
+      if (times > 0 && body.length > 0) {
+        const expanded = [];
+        for (let i = 0; i < times; i++) {
+          expanded.push(...body);
+        }
+        execQueue.splice(execIndex, 0, ...expanded);
+      }
+      return false;
+    }
+
     case "go_to_scene": {
       goToScene(block.getFieldValue("NAME"));
       return true; // pause (new scene takes over)
@@ -929,6 +964,7 @@ function executeBlock(block) {
 // ══════════════════════════════════════════════════════════════
 function startNovel() {
   variables = {};
+  updateVarDisplay();
   buildScenes();
   const first = Object.keys(scenes)[0];
   if (first) goToScene(first);
@@ -1074,7 +1110,8 @@ function exportGame() {
   }
 
   const firstScene = Object.keys(scenesData)[0];
-  const gameData = JSON.stringify({ scenes: scenesData, first: firstScene }, null, 2);
+  const gameData = JSON.stringify({ scenes: scenesData, first: firstScene }, null, 2)
+    .replace(/<\/script>/gi, '<\\/script>');
 
   const exported = `<!DOCTYPE html>
 <html lang="uk">
@@ -1082,19 +1119,21 @@ function exportGame() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інтерактивна історія</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: #12111a; color: #e8e6ff;
-    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a; color: #f8fafc;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
     display: flex; align-items: center; justify-content: center;
     min-height: 100vh;
   }
   #wrapper {
-    width: 640px; max-width: 100%;
+    width: 720px; max-width: 100%;
     display: flex; flex-direction: column;
-    box-shadow: 0 8px 48px rgba(0,0,0,.8);
-    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,.6);
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08);
   }
   #game {
     width: 100%;
@@ -1105,6 +1144,7 @@ function exportGame() {
   #background {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
+    transition: background-image .4s ease-in-out;
   }
   #slots {
     position: absolute; inset: 0;
@@ -1123,26 +1163,35 @@ function exportGame() {
     transform: translateX(-50%);
     max-width: 100%; max-height: 100%;
     object-fit: contain; display: block;
+    animation: fadeUp .35s ease-out forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
   }
   #textbox {
-    background: rgba(18,17,26,.97);
-    padding: 16px 18px 14px; min-height: 140px;
+    background: rgba(15, 23, 42, .92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 18px 22px 16px; min-height: 155px;
     display: flex; flex-direction: column;
   }
-  #speaker { font-weight: 700; font-size: .9em; color: #7c6af7; margin-bottom: 6px; min-height: 18px; }
-  #text { font-size: 1em; line-height: 1.6; min-height: 60px; }
+  #speaker { font-weight: 800; font-size: .95em; color: #8b5cf6; margin-bottom: 6px; min-height: 20px; }
+  #text { font-size: 1.02em; line-height: 1.6; min-height: 60px; }
   #nextBtn {
-    align-self: flex-end; margin-top: 10px;
-    padding: 8px 22px; background: #7c6af7;
-    color: #fff; border: none; border-radius: 6px;
-    cursor: pointer; font-size: .9em;
+    align-self: flex-end; margin-top: 12px;
+    padding: 8px 22px; background: #8b5cf6;
+    color: #fff; border: none; border-radius: 9px;
+    cursor: pointer; font-size: .92em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all .18s ease;
   }
-  #nextBtn:hover { background: #6b5ae0; }
+  #nextBtn:hover { background: #7c3aed; transform: translateX(3px); }
   #choices {
     display: none;
     position: absolute; z-index: 20;
     top: 0; left: 0; right: 0;
-    bottom: 160px;
+    bottom: 0;
     align-items: center;
     justify-content: center;
     flex-direction: column; gap: 10px;
@@ -1150,12 +1199,16 @@ function exportGame() {
   }
   #choices.visible { display: flex; }
   #choices button {
-    padding: 12px 18px; background: rgba(28,27,39,.92);
-    color: #e8e6ff; border: 1px solid #35345a;
-    border-radius: 8px; cursor: pointer; text-align: center; font-size: .95em;
-    backdrop-filter: blur(4px);
+    padding: 12px 20px; background: rgba(30, 41, 59, .86);
+    color: #f8fafc; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; cursor: pointer; text-align: center;
+    font-size: .98em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    backdrop-filter: blur(10px);
+    min-width: 55%;
+    transition: all .18s ease;
   }
-  #choices button:hover { background: #3a3860; border-color: #f76a8c; color: #f76a8c; }
+  #choices button:hover { background: rgba(71, 85, 105, .94); border-color: #ec4899; color: #ec4899; transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -1265,6 +1318,17 @@ function execBlock(b) {
     case 'if_go_to_scene':
       if (evalCond(b.var, b.op, b.val)) { goToScene(b.target); return true; }
       return false;
+    case 'repeat_times': {
+      const times = Math.max(0, Math.min(100, Math.floor(Number(b.times) || 0)));
+      if (times > 0 && Array.isArray(b.actions) && b.actions.length > 0) {
+        const expanded = [];
+        for (let i = 0; i < times; i++) {
+          expanded.push(...b.actions);
+        }
+        execQueue.splice(execIndex, 0, ...expanded);
+      }
+      return false;
+    }
     case 'go_to_scene':
       goToScene(b.target);
       return true;
@@ -1318,6 +1382,20 @@ function serializeBlock(block) {
       return { type: 'if_show_text', var: block.getFieldValue('VAR'), op: block.getFieldValue('OP'), val: Number(block.getFieldValue('VAL')), speaker: block.getFieldValue('SPEAKER'), text: block.getFieldValue('TEXT') };
     case 'if_go_to_scene':
       return { type: 'if_go_to_scene', var: block.getFieldValue('VAR'), op: block.getFieldValue('OP'), val: Number(block.getFieldValue('VAL')), target: block.getFieldValue('TARGET') };
+    case 'repeat_times': {
+      const actions = [];
+      let cur = block.getInputTargetBlock('DO');
+      while (cur) {
+        const s = serializeBlock(cur);
+        if (s) actions.push(s);
+        cur = cur.getNextBlock();
+      }
+      return {
+        type: 'repeat_times',
+        times: Math.max(0, Math.min(100, Math.floor(Number(block.getFieldValue('TIMES')) || 0))),
+        actions
+      };
+    }
     case 'go_to_scene':
       return { type: 'go_to_scene', target: block.getFieldValue('NAME') };
     case 'choice': {
