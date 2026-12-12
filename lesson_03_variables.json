@@ -1,0 +1,294 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T18:05:04.856Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0033",
+          "x": -300,
+          "y": -516,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0024",
+              "fields": {
+                "VAR": "бюджет",
+                "VALUE": 500
+              },
+              "next": {
+                "block": {
+                  "type": "set_variable",
+                  "id": "blk_0025",
+                  "fields": {
+                    "VAR": "рейтинг",
+                    "VALUE": 10
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_background",
+                      "id": "blk_0026",
+                      "fields": {
+                        "LABEL": "✓ coworking_bg.png"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "blk_0027",
+                          "fields": {
+                            "LABEL": "✓ artem.png",
+                            "POSITION": "left"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "show_image",
+                              "id": "blk_0028",
+                              "fields": {
+                                "LABEL": "✓ katya.png",
+                                "POSITION": "right"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "display_text",
+                                  "id": "blk_0029",
+                                  "fields": {
+                                    "SPEAKER": "Артем",
+                                    "TEXT": "У нас є 500 монет на підготовку стенда до шкільного ярмарку. Куди вкладемо гроші?"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "choice",
+                                      "id": "blk_0032",
+                                      "inputs": {
+                                        "OPTIONS": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "blk_0030",
+                                            "fields": {
+                                              "TEXT": "Замовити яскраву рекламу (-200 монет)",
+                                              "TARGET": "Реклама"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "choice_option",
+                                                "id": "blk_0031",
+                                                "fields": {
+                                                  "TEXT": "Купити кращі деталі для прототипу (-300 монет)",
+                                                  "TARGET": "Деталі"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0038",
+          "x": 300,
+          "y": -516,
+          "fields": {
+            "NAME": "Реклама"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0034",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "MINUS",
+                "VALUE": 200
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0035",
+                  "fields": {
+                    "VAR": "рейтинг",
+                    "OP": "PLUS",
+                    "VALUE": 30
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_background",
+                      "id": "HcM8}#ROtIy4PIN!0V9j",
+                      "fields": {
+                        "LABEL": "✓ fair_bg.png"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "ZRElLeo`,^EhhS1.uXu4",
+                          "fields": {
+                            "LABEL": "✓ katya.png",
+                            "POSITION": "right"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_text",
+                              "id": "blk_0036",
+                              "fields": {
+                                "SPEAKER": "Катя",
+                                "TEXT": "Постери готові! Про наш проєкт уже говорить уся школа."
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "go_to_scene",
+                                  "id": "blk_0037",
+                                  "fields": {
+                                    "NAME": "Ярмарок"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0043",
+          "x": -324,
+          "y": 108,
+          "fields": {
+            "NAME": "Деталі"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0039",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "MINUS",
+                "VALUE": 300
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0040",
+                  "fields": {
+                    "VAR": "рейтинг",
+                    "OP": "PLUS",
+                    "VALUE": 50
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_background",
+                      "id": "H,8)x6v3@aEt[UGG^w3*",
+                      "fields": {
+                        "LABEL": "✓ fair_bg.png"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "IDW6zV/Kio|V/%EtN0`|",
+                          "fields": {
+                            "LABEL": "✓ artem.png",
+                            "POSITION": "left"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_text",
+                              "id": "blk_0041",
+                              "fields": {
+                                "SPEAKER": "Артем",
+                                "TEXT": "Прототип працює бездоганно! Жюрі точно оцінить якість."
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "go_to_scene",
+                                  "id": "blk_0042",
+                                  "fields": {
+                                    "NAME": "Ярмарок"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0047",
+          "x": 276,
+          "y": 84,
+          "fields": {
+            "NAME": "Ярмарок"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0044",
+              "fields": {
+                "LABEL": "✓ fair_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "blk_0045",
+                  "fields": {
+                    "LABEL": "✓ artem.png",
+                    "POSITION": "center"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0046",
+                      "fields": {
+                        "SPEAKER": "Артем",
+                        "TEXT": "Ярмарок завершено! Подивись на нижню панель стану, щоб побачити залишок бюджету та фінальний рейтинг."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "blk_0026": "https://i.ibb.co/84d9QTSF/4d5397d6df07.png",
+    "blk_0027": "https://i.ibb.co/dwMPdfr5/8f09b0d40e77.png",
+    "blk_0028": "https://i.ibb.co/CKckRNGn/d21ee72089eb.png",
+    "blk_0044": "https://i.ibb.co/gMv3DmNP/950b610b6506.png",
+    "blk_0045": "https://i.ibb.co/whgbrm7M/c7764eec792b.png",
+    "ZRElLeo`,^EhhS1.uXu4": "https://i.ibb.co/CKckRNGn/d21ee72089eb.png",
+    "HcM8}#ROtIy4PIN!0V9j": "https://i.ibb.co/gMv3DmNP/950b610b6506.png",
+    "H,8)x6v3@aEt[UGG^w3*": "https://i.ibb.co/gMv3DmNP/950b610b6506.png",
+    "IDW6zV/Kio|V/%EtN0`|": "https://i.ibb.co/whgbrm7M/c7764eec792b.png"
+  }
+}

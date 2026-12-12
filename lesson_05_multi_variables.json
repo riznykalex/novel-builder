@@ -1,0 +1,516 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-25T21:41:10.326Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0081",
+          "x": -324,
+          "y": -108,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0072",
+              "fields": {
+                "VAR": "час",
+                "VALUE": 10
+              },
+              "next": {
+                "block": {
+                  "type": "set_variable",
+                  "id": "blk_0073",
+                  "fields": {
+                    "VAR": "довіра",
+                    "VALUE": 5
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_background",
+                      "id": "blk_0074",
+                      "fields": {
+                        "LABEL": "✓ server_room.png"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "blk_0075",
+                          "fields": {
+                            "LABEL": "✓ tymur.png",
+                            "POSITION": "right"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "show_image",
+                              "id": "blk_0076",
+                              "fields": {
+                                "LABEL": "✓ maks.png",
+                                "POSITION": "left"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "display_text",
+                                  "id": "blk_0077",
+                                  "fields": {
+                                    "SPEAKER": "Тимур",
+                                    "TEXT": "Хтось зламав шкільний сервер. У нас 10 хвилин до очищення логів. Як почати розмову з адміном?"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "choice",
+                                      "id": "blk_0080",
+                                      "inputs": {
+                                        "OPTIONS": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "blk_0078",
+                                            "fields": {
+                                              "TEXT": "Спокійно пояснити ситуацію (-4 хв, +3 довіри)",
+                                              "TARGET": "Спокійно"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "choice_option",
+                                                "id": "blk_0079",
+                                                "fields": {
+                                                  "TEXT": "Жорстко натиснути на свідка (-1 хв, -3 довіри)",
+                                                  "TARGET": "Тиск"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0085",
+          "x": 396,
+          "y": -108,
+          "fields": {
+            "NAME": "Спокійно"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0082",
+              "fields": {
+                "VAR": "час",
+                "OP": "MINUS",
+                "VALUE": 4
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0083",
+                  "fields": {
+                    "VAR": "довіра",
+                    "OP": "PLUS",
+                    "VALUE": 3
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "blk_0084",
+                      "fields": {
+                        "NAME": "Етап_2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0089",
+          "x": 420,
+          "y": 132,
+          "fields": {
+            "NAME": "Тиск"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0086",
+              "fields": {
+                "VAR": "час",
+                "OP": "MINUS",
+                "VALUE": 1
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0087",
+                  "fields": {
+                    "VAR": "довіра",
+                    "OP": "MINUS",
+                    "VALUE": 3
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "blk_0088",
+                      "fields": {
+                        "NAME": "Етап_2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0097",
+          "x": -396,
+          "y": 588,
+          "fields": {
+            "NAME": "Етап_2"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0090",
+              "fields": {
+                "VAR": "довіра",
+                "OP": "LTE",
+                "VAL": 2,
+                "TARGET": "Відмова"
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "P!4jR(AYP%p7Scj~61Dk",
+                  "fields": {
+                    "LABEL": "✓ server_room.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "zsYw{[M)xA6)3Ou?pgDI",
+                      "fields": {
+                        "LABEL": "✓ maks.png",
+                        "POSITION": "left"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0093",
+                          "fields": {
+                            "SPEAKER": "Макс",
+                            "TEXT": "Добре, я допоможу. Що перевіримо насамперед?"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "choice",
+                              "id": "blk_0096",
+                              "inputs": {
+                                "OPTIONS": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0094",
+                                    "fields": {
+                                      "TEXT": "Глибокий аналіз логів (-6 хв)",
+                                      "TARGET": "Логи"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0095",
+                                        "fields": {
+                                          "TEXT": "Швидка перевірка камер (-2 хв, +2 довіри)",
+                                          "TARGET": "Камери"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0100",
+          "x": 420,
+          "y": 348,
+          "fields": {
+            "NAME": "Логи"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0098",
+              "fields": {
+                "VAR": "час",
+                "OP": "MINUS",
+                "VALUE": 6
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0099",
+                  "fields": {
+                    "NAME": "Фінал"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0104",
+          "x": 420,
+          "y": 588,
+          "fields": {
+            "NAME": "Камери"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0101",
+              "fields": {
+                "VAR": "час",
+                "OP": "MINUS",
+                "VALUE": 2
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0102",
+                  "fields": {
+                    "VAR": "довіра",
+                    "OP": "PLUS",
+                    "VALUE": 2
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "blk_0103",
+                      "fields": {
+                        "NAME": "Фінал"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0107",
+          "x": 804,
+          "y": -204,
+          "fields": {
+            "NAME": "Відмова"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0105",
+              "fields": {
+                "LABEL": "✓ office_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "N;nT_(*a)(6b?3bwS9MB",
+                  "fields": {
+                    "LABEL": "✓ maks.png",
+                    "POSITION": "left"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0106",
+                      "fields": {
+                        "SPEAKER": "Макс",
+                        "TEXT": "З таким тоном я нічого не скажу! Розслідування зайшло в глухий кут."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "yUeCVg{[x/PMiNNE9@95",
+                          "fields": {
+                            "NAME": "Початок"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0113",
+          "x": 852,
+          "y": 156,
+          "fields": {
+            "NAME": "Фінал"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0108",
+              "fields": {
+                "VAR": "час",
+                "OP": "LTE",
+                "VAL": 0,
+                "TARGET": "Час_вийшов"
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "dspa~;,n#qJ-O~f*)l4G",
+                  "fields": {
+                    "LABEL": "✓ office_bg.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "fk9v!jP:SaPy$tCl)HBt",
+                      "fields": {
+                        "LABEL": "✓ tymur.png",
+                        "POSITION": "right"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "if_show_text",
+                          "id": "blk_0111",
+                          "fields": {
+                            "VAR": "довіра",
+                            "OP": "GTE",
+                            "VAL": 9,
+                            "SPEAKER": "Тимур",
+                            "TEXT": "Блискуче! Макс передав усі ключі, хакера знайдено миттєво."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "if_show_text",
+                              "id": "blk_0112",
+                              "fields": {
+                                "VAR": "довіра",
+                                "OP": "LT",
+                                "VAL": 9,
+                                "SPEAKER": "Тимур",
+                                "TEXT": "Ми встигли вчасно, але доказів вистачило лише на половину справи."
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "go_to_scene",
+                                  "id": "$ch(yB}+[l|kEGe|B),U",
+                                  "fields": {
+                                    "NAME": "Початок"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0116",
+          "x": 468,
+          "y": 948,
+          "fields": {
+            "NAME": "Час_вийшов"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "Wj9YZ=ITc}{/t+nm1,xO",
+              "fields": {
+                "LABEL": "✓ server_room.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "Rbfs/0G*0*:Ef0PeT#`P",
+                  "fields": {
+                    "LABEL": "✓ tymur.png",
+                    "POSITION": "right"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0115",
+                      "fields": {
+                        "SPEAKER": "Тимур",
+                        "TEXT": "Запізно! Логи автоматично видалилися, злочинець утік."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": ":,@_VTJoIi~BG4nl]w!~",
+                          "fields": {
+                            "NAME": "Початок"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "blk_0074": "https://i.ibb.co/9krpHjBz/0ce0a2496f1b.png",
+    "P!4jR(AYP%p7Scj~61Dk": "https://i.ibb.co/9krpHjBz/0ce0a2496f1b.png",
+    "Wj9YZ=ITc}{/t+nm1,xO": "https://i.ibb.co/9krpHjBz/0ce0a2496f1b.png",
+    "blk_0105": "https://i.ibb.co/vCL7STdP/12f274812dcc.png",
+    "dspa~;,n#qJ-O~f*)l4G": "https://i.ibb.co/vCL7STdP/12f274812dcc.png",
+    "blk_0075": "https://i.ibb.co/TDYSt0HH/dbf12ef5522a.png",
+    "blk_0076": "https://i.ibb.co/YTYbcdZM/7024aae22e77.png",
+    "zsYw{[M)xA6)3Ou?pgDI": "https://i.ibb.co/YTYbcdZM/7024aae22e77.png",
+    "fk9v!jP:SaPy$tCl)HBt": "https://i.ibb.co/TDYSt0HH/dbf12ef5522a.png",
+    "N;nT_(*a)(6b?3bwS9MB": "https://i.ibb.co/YTYbcdZM/7024aae22e77.png",
+    "Rbfs/0G*0*:Ef0PeT#`P": "https://i.ibb.co/TDYSt0HH/dbf12ef5522a.png"
+  }
+}

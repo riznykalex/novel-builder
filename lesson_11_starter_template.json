@@ -1,0 +1,180 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T12:00:00.000Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0276",
+          "x": 40,
+          "y": 40,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0271",
+              "fields": {
+                "VAR": "параметр",
+                "VALUE": 50
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0272",
+                  "fields": {
+                    "SPEAKER": "Опис",
+                    "TEXT": "Тут починається твоя власна інтерактивна історія!"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "choice",
+                      "id": "blk_0275",
+                      "inputs": {
+                        "OPTIONS": {
+                          "block": {
+                            "type": "choice_option",
+                            "id": "blk_0273",
+                            "fields": {
+                              "TEXT": "Варіант А",
+                              "TARGET": "Гілка_А"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "choice_option",
+                                "id": "blk_0274",
+                                "fields": {
+                                  "TEXT": "Варіант Б",
+                                  "TARGET": "Гілка_Б"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0279",
+          "x": 420,
+          "y": 40,
+          "fields": {
+            "NAME": "Гілка_А"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0277",
+              "fields": {
+                "VAR": "параметр",
+                "OP": "PLUS",
+                "VALUE": 20
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0278",
+                  "fields": {
+                    "NAME": "Фінал"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0282",
+          "x": 420,
+          "y": 200,
+          "fields": {
+            "NAME": "Гілка_Б"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0280",
+              "fields": {
+                "VAR": "параметр",
+                "OP": "MINUS",
+                "VALUE": 20
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0281",
+                  "fields": {
+                    "NAME": "Фінал"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0287",
+          "x": 420,
+          "y": 360,
+          "fields": {
+            "NAME": "Фінал"
+          },
+          "next": {
+            "block": {
+              "type": "if_show_text",
+              "id": "blk_0283",
+              "fields": {
+                "VAR": "параметр",
+                "OP": "GTE",
+                "VAL": 60,
+                "SPEAKER": "",
+                "TEXT": "Хороша кінцівка!"
+              },
+              "next": {
+                "block": {
+                  "type": "if_show_text",
+                  "id": "blk_0284",
+                  "fields": {
+                    "VAR": "параметр",
+                    "OP": "LT",
+                    "VAL": 60,
+                    "SPEAKER": "",
+                    "TEXT": "Альтернативна кінцівка!"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "choice",
+                      "id": "blk_0286",
+                      "inputs": {
+                        "OPTIONS": {
+                          "block": {
+                            "type": "choice_option",
+                            "id": "blk_0285",
+                            "fields": {
+                              "TEXT": "Пройти ще раз",
+                              "TARGET": "Початок"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {}
+}

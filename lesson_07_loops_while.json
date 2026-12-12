@@ -1,0 +1,268 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-25T23:16:51.178Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0153",
+          "x": -444,
+          "y": -396,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0151",
+              "fields": {
+                "VAR": "спроби",
+                "VALUE": 3
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0152",
+                  "fields": {
+                    "NAME": "Замок"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0162",
+          "x": -396,
+          "y": -132,
+          "fields": {
+            "NAME": "Замок"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0154",
+              "fields": {
+                "VAR": "спроби",
+                "OP": "LTE",
+                "VAL": 0,
+                "TARGET": "Тривога"
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0155",
+                  "fields": {
+                    "LABEL": "✓ vault_door.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "blk_0156",
+                      "fields": {
+                        "LABEL": "✓ nika.png",
+                        "POSITION": "left"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0157",
+                          "fields": {
+                            "SPEAKER": "Ніка",
+                            "TEXT": "Потрібно підібрати код. Подивись у рядок стану, скільки залишилося спроб!"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "choice",
+                              "id": "blk_0161",
+                              "inputs": {
+                                "OPTIONS": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0158",
+                                    "fields": {
+                                      "TEXT": "Ввести 1234",
+                                      "TARGET": "Помилка"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0159",
+                                        "fields": {
+                                          "TEXT": "Ввести 0451",
+                                          "TARGET": "Успіх"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "blk_0160",
+                                            "fields": {
+                                              "TEXT": "Ввести 9999",
+                                              "TARGET": "Помилка"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0166",
+          "x": 132,
+          "y": -300,
+          "fields": {
+            "NAME": "Помилка"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "*bwKxk[n.pi7j)77oEAV",
+              "fields": {
+                "LABEL": "✓ vault_door.png"
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0163",
+                  "fields": {
+                    "VAR": "спроби",
+                    "OP": "MINUS",
+                    "VALUE": 1
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0164",
+                      "fields": {
+                        "SPEAKER": "Ніка",
+                        "TEXT": "Код не підійшов! Спроб поменшало. Пробуємо ще раз."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0165",
+                          "fields": {
+                            "NAME": "Замок"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0169",
+          "x": 204,
+          "y": 36,
+          "fields": {
+            "NAME": "Успіх"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0167",
+              "fields": {
+                "LABEL": "✓ vault_open.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0168",
+                  "fields": {
+                    "SPEAKER": "Ніка",
+                    "TEXT": "Замок відкрито! Доступ до даних отримано."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0172",
+          "x": 180,
+          "y": 372,
+          "fields": {
+            "NAME": "Тривога"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0170",
+              "fields": {
+                "LABEL": "✓ alarm_hall.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0171",
+                  "fields": {
+                    "SPEAKER": "Ніка",
+                    "TEXT": "Спроби вичерпано — спрацювала сигналізація!"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "Ge|+A]a?L6c{w9zc=VL:",
+                      "fields": {
+                        "LABEL": "✓ nika_run_away.png",
+                        "POSITION": "center"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "*!9~`Nd;3SRU?=+^)oV1",
+                          "fields": {
+                            "SPEAKER": "Ніка",
+                            "TEXT": "Тікаємо!"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "go_to_scene",
+                              "id": "v_@#$;o?d)Vmqy7,;tmz",
+                              "fields": {
+                                "NAME": "Початок"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "blk_0155": "https://i.ibb.co/23jSvKTj/f67166b0794a.png",
+    "blk_0156": "https://i.ibb.co/fP7HWv7/4aec4356edbe.png",
+    "blk_0167": "https://i.ibb.co/JFgd01z6/3b09287f57da.png",
+    "blk_0170": "https://i.ibb.co/ycSRty5N/35b3ee44edc6.png",
+    "*bwKxk[n.pi7j)77oEAV": "https://i.ibb.co/23jSvKTj/f67166b0794a.png",
+    "Ge|+A]a?L6c{w9zc=VL:": "https://i.ibb.co/LXbnt2KX/a377e0717a3e.png"
+  }
+}

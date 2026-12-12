@@ -1,0 +1,282 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T12:00:00.000Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0195",
+          "x": 40,
+          "y": 40,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0191",
+              "fields": {
+                "VAR": "підказки",
+                "VALUE": 0
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0192",
+                  "fields": {
+                    "LABEL": "натисни: library_hall.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0193",
+                      "fields": {
+                        "SPEAKER": "",
+                        "TEXT": "Стара шкільна бібліотека приховує секретний архів. Збери 2 підказки, щоб відкрити його."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0194",
+                          "fields": {
+                            "NAME": "Зал"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0203",
+          "x": 40,
+          "y": 260,
+          "fields": {
+            "NAME": "Зал"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0196",
+              "fields": {
+                "VAR": "підказки",
+                "OP": "GTE",
+                "VAL": 2,
+                "TARGET": "Фінал"
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0197",
+                  "fields": {
+                    "LABEL": "натисни: library_hall.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "blk_0198",
+                      "fields": {
+                        "LABEL": "натисни: librarian.png",
+                        "POSITION": "left"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0199",
+                          "fields": {
+                            "SPEAKER": "Пані Софія",
+                            "TEXT": "Де будемо шукати підказку?"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "choice",
+                              "id": "blk_0202",
+                              "inputs": {
+                                "OPTIONS": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0200",
+                                    "fields": {
+                                      "TEXT": "Оглянути старі стелажі",
+                                      "TARGET": "Стелажі"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0201",
+                                        "fields": {
+                                          "TEXT": "Перевірити комп'ютерний каталог",
+                                          "TARGET": "Каталог"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0207",
+          "x": 460,
+          "y": 40,
+          "fields": {
+            "NAME": "Стелажі"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0204",
+              "fields": {
+                "VAR": "підказки",
+                "OP": "PLUS",
+                "VALUE": 1
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0205",
+                  "fields": {
+                    "SPEAKER": "",
+                    "TEXT": "Між сторінками старого атласу знайдено шифр! (+1 підказка)"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "blk_0206",
+                      "fields": {
+                        "NAME": "Зал"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0213",
+          "x": 460,
+          "y": 240,
+          "fields": {
+            "NAME": "Каталог"
+          },
+          "next": {
+            "block": {
+              "type": "repeat_times",
+              "id": "blk_0209",
+              "fields": {
+                "TIMES": 2
+              },
+              "inputs": {
+                "DO": {
+                  "block": {
+                    "type": "display_text",
+                    "id": "blk_0208",
+                    "fields": {
+                      "SPEAKER": "",
+                      "TEXT": "Пошук у базі даних бібліотеки..."
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0210",
+                  "fields": {
+                    "VAR": "підказки",
+                    "OP": "PLUS",
+                    "VALUE": 1
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0211",
+                      "fields": {
+                        "SPEAKER": "",
+                        "TEXT": "Знайдено пароль від архівної кімнати! (+1 підказка)"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0212",
+                          "fields": {
+                            "NAME": "Зал"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0218",
+          "x": 460,
+          "y": 500,
+          "fields": {
+            "NAME": "Фінал"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0214",
+              "fields": {
+                "LABEL": "натисни: secret_room.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0215",
+                  "fields": {
+                    "SPEAKER": "Пані Софія",
+                    "TEXT": "Вітаю! Ти зібрав усі підказки та відкрив таємний шкільний архів!"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "choice",
+                      "id": "blk_0217",
+                      "inputs": {
+                        "OPTIONS": {
+                          "block": {
+                            "type": "choice_option",
+                            "id": "blk_0216",
+                            "fields": {
+                              "TEXT": "Пройти ще раз",
+                              "TARGET": "Початок"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {}
+}

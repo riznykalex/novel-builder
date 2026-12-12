@@ -1,0 +1,100 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T00:36:12.141Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "l1_scene_start",
+          "x": 40,
+          "y": 40,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "l1_bg_lab",
+              "fields": {
+                "LABEL": "✓ lab_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "l1_txt_1",
+                  "fields": {
+                    "SPEAKER": "",
+                    "TEXT": "Шкільна майстерня робототехніки. На столі стоїть щойно зібраний прототип."
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "l1_char_alina",
+                      "fields": {
+                        "LABEL": "✓ alina.png",
+                        "POSITION": "left"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "l1_txt_2",
+                          "fields": {
+                            "SPEAKER": "Аліна",
+                            "TEXT": "Усе підключено! Спробуймо запустити систему живлення."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "show_image",
+                              "id": "l1_char_bot",
+                              "fields": {
+                                "LABEL": "✓ bot_01.png",
+                                "POSITION": "right"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "display_text",
+                                  "id": "l1_txt_3",
+                                  "fields": {
+                                    "SPEAKER": "Бот-01",
+                                    "TEXT": "Біп-буп! Системи в нормі. Готовий виконувати команди по черзі!"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "hide_characters",
+                                      "id": "l1_hide",
+                                      "next": {
+                                        "block": {
+                                          "type": "display_text",
+                                          "id": "l1_txt_4",
+                                          "fields": {
+                                            "SPEAKER": "",
+                                            "TEXT": "Так почалася перша спільна робота Аліни та її робота."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "l1_bg_lab": "https://i.ibb.co/fVvd12Y9/fc49e39c39c7.png",
+    "l1_char_alina": "https://i.ibb.co/KjwLcdd2/6239511e8267.png",
+    "l1_char_bot": "https://i.ibb.co/My5tjfG8/6fb76c4e44c9.png"
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-25T22:51:00.650Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0126",
+          "x": -468,
+          "y": -252,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0117",
+              "fields": {
+                "VAR": "бали",
+                "VALUE": 0
+              },
+              "next": {
+                "block": {
+                  "type": "set_variable",
+                  "id": "blk_0118",
+                  "fields": {
+                    "VAR": "втома",
+                    "VALUE": 0
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_background",
+                      "id": "blk_0119",
+                      "fields": {
+                        "LABEL": "✓ training_gym.png"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "blk_0120",
+                          "fields": {
+                            "LABEL": "✓ cadet.png",
+                            "POSITION": "right"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "show_image",
+                              "id": "blk_0121",
+                              "fields": {
+                                "LABEL": "✓ instructor.png",
+                                "POSITION": "left"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "display_text",
+                                  "id": "blk_0122",
+                                  "fields": {
+                                    "SPEAKER": "Інструкторка Ірина",
+                                    "TEXT": "Обери програму тренування. Стеж за балами та рівнем втоми в рядку стану!"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "choice",
+                                      "id": "blk_0125",
+                                      "inputs": {
+                                        "OPTIONS": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "blk_0123",
+                                            "fields": {
+                                              "TEXT": "Базовий курс (3 підходи)",
+                                              "TARGET": "Базовий"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "choice_option",
+                                                "id": "blk_0124",
+                                                "fields": {
+                                                  "TEXT": "Інтенсив (5 підходів)",
+                                                  "TARGET": "Інтенсив"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0134",
+          "x": -564,
+          "y": 372,
+          "fields": {
+            "NAME": "Базовий"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0127",
+              "fields": {
+                "LABEL": "✓ training_gym.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "blk_0128",
+                  "fields": {
+                    "LABEL": "✓ instructor.png",
+                    "POSITION": "left"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "repeat_times",
+                      "id": "blk_0132",
+                      "fields": {
+                        "TIMES": 3
+                      },
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "show_image",
+                            "id": "gT(dm:9GXg8RSyvk@i3*",
+                            "fields": {
+                              "LABEL": "✓ cadet_training1.…",
+                              "POSITION": "center"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "change_variable",
+                                "id": "blk_0129",
+                                "fields": {
+                                  "VAR": "бали",
+                                  "OP": "PLUS",
+                                  "VALUE": 10
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "change_variable",
+                                    "id": "blk_0130",
+                                    "fields": {
+                                      "VAR": "втома",
+                                      "OP": "PLUS",
+                                      "VALUE": 15
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "display_text",
+                                        "id": "p$nX[#w}`~P,{WFlD/@8",
+                                        "fields": {
+                                          "SPEAKER": "Кадет",
+                                          "TEXT": "Є підхід!"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "display_text",
+                                            "id": "blk_0131",
+                                            "fields": {
+                                              "SPEAKER": "Інструкторка Ірина",
+                                              "TEXT": "Підхід виконано! Тримай темп."
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0132b",
+                          "fields": {
+                            "SPEAKER": "Кадет",
+                            "TEXT": "Базову програму завершено! Перевіряємо показники."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "go_to_scene",
+                              "id": "blk_0133",
+                              "fields": {
+                                "NAME": "Підсумок"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0142",
+          "x": 156,
+          "y": 348,
+          "fields": {
+            "NAME": "Інтенсив"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0135",
+              "fields": {
+                "LABEL": "✓ training_gym.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "blk_0136",
+                  "fields": {
+                    "LABEL": "✓ instructor.png",
+                    "POSITION": "left"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "repeat_times",
+                      "id": "blk_0140",
+                      "fields": {
+                        "TIMES": 5
+                      },
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "show_image",
+                            "id": "e9*hfwyPn*rDa,x!Of7d",
+                            "fields": {
+                              "LABEL": "✓ cadet_training1.…",
+                              "POSITION": "center"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "change_variable",
+                                "id": "blk_0137",
+                                "fields": {
+                                  "VAR": "бали",
+                                  "OP": "PLUS",
+                                  "VALUE": 15
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "change_variable",
+                                    "id": "blk_0138",
+                                    "fields": {
+                                      "VAR": "втома",
+                                      "OP": "PLUS",
+                                      "VALUE": 20
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "display_text",
+                                        "id": "5hEjQH89-YhHwPm{eHlo",
+                                        "fields": {
+                                          "SPEAKER": "Кадет",
+                                          "TEXT": "Є підхід!"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "display_text",
+                                            "id": "blk_0139",
+                                            "fields": {
+                                              "SPEAKER": "Інструкторка Ірина",
+                                              "TEXT": "Важкий підхід зараховано! Не здавайся."
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "hide_characters",
+                          "id": "7#L6jV$W#]Uz+y/S4!6H",
+                          "next": {
+                            "block": {
+                              "type": "show_image",
+                              "id": "fD~P%ZjAufS3hMafy$x]",
+                              "fields": {
+                                "LABEL": "✓ cadet_training2.…",
+                                "POSITION": "right"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "show_image",
+                                  "id": "wF(+t[?tc=-RD:`f8RWF",
+                                  "fields": {
+                                    "LABEL": "✓ instructor.png",
+                                    "POSITION": "left"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "display_text",
+                                      "id": "blk_0140b",
+                                      "fields": {
+                                        "SPEAKER": "Кадет",
+                                        "TEXT": "Інтенсивний цикл завершено! Йдемо на огляд."
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "go_to_scene",
+                                          "id": "blk_0141",
+                                          "fields": {
+                                            "NAME": "Підсумок"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0147",
+          "x": 204,
+          "y": -372,
+          "fields": {
+            "NAME": "Підсумок"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0143",
+              "fields": {
+                "VAR": "втома",
+                "OP": "GTE",
+                "VAL": 100,
+                "TARGET": "Перевтома"
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0144",
+                  "fields": {
+                    "LABEL": "✓ training_gym.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "blk_0145",
+                      "fields": {
+                        "LABEL": "✓ instructor.png",
+                        "POSITION": "center"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "if_show_text",
+                          "id": "blk_0146",
+                          "fields": {
+                            "VAR": "бали",
+                            "OP": "GTE",
+                            "VAL": 30,
+                            "SPEAKER": "Інструкторка Ірина",
+                            "TEXT": "Вітаю! Ти набрав достатньо балів і зберіг сили. Допуск до польоту отримано!"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "if_show_text",
+                              "id": "blk_0146b",
+                              "fields": {
+                                "VAR": "бали",
+                                "OP": "LT",
+                                "VAL": 30,
+                                "SPEAKER": "Інструкторка Ірина",
+                                "TEXT": "Балів менше 30 — потрібно більше підходів для допуску!"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "choice",
+                                  "id": "blk_0146c",
+                                  "inputs": {
+                                    "OPTIONS": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0146d",
+                                        "fields": {
+                                          "TEXT": "Пройти тренування ще раз",
+                                          "TARGET": "Початок"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0150",
+          "x": 780,
+          "y": 372,
+          "fields": {
+            "NAME": "Перевтома"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0148",
+              "fields": {
+                "LABEL": "✓ medbay_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "`bJB)G~%ye(wu?_KIO_5",
+                  "fields": {
+                    "LABEL": "✓ instructor.png",
+                    "POSITION": "left"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "Yl^:dmvc3WL6/f2?tI4H",
+                      "fields": {
+                        "LABEL": "✓ cadet.png",
+                        "POSITION": "right"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0149",
+                          "fields": {
+                            "SPEAKER": "Інструкторка Ірина",
+                            "TEXT": "Втома сягнула 100%! Навантаження було занадто високим, потрібен відпочинок."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "choice",
+                              "id": "blk_0151",
+                              "inputs": {
+                                "OPTIONS": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0152",
+                                    "fields": {
+                                      "TEXT": "Спробувати іншу програму",
+                                      "TARGET": "Початок"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "blk_0119": "https://i.ibb.co/9knknQYG/b3f3dc3e404e.png",
+    "blk_0120": "https://i.ibb.co/j9dwG3gL/c5b0e055cb2e.png",
+    "blk_0121": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "blk_0127": "https://i.ibb.co/9knknQYG/b3f3dc3e404e.png",
+    "blk_0128": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "blk_0144": "https://i.ibb.co/9knknQYG/b3f3dc3e404e.png",
+    "blk_0145": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "blk_0135": "https://i.ibb.co/9knknQYG/b3f3dc3e404e.png",
+    "blk_0136": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "blk_0148": "https://i.ibb.co/YTYV0DCT/1c53ea2e7b9a.png",
+    "gT(dm:9GXg8RSyvk@i3*": "https://i.ibb.co/7t9QmxfH/f9b732478a5b.png",
+    "e9*hfwyPn*rDa,x!Of7d": "https://i.ibb.co/7t9QmxfH/f9b732478a5b.png",
+    "fD~P%ZjAufS3hMafy$x]": "https://i.ibb.co/6J0bpn2B/0ad9d696d3d6.png",
+    "wF(+t[?tc=-RD:`f8RWF": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "`bJB)G~%ye(wu?_KIO_5": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "Yl^:dmvc3WL6/f2?tI4H": "https://i.ibb.co/j9dwG3gL/c5b0e055cb2e.png"
+  }
+}

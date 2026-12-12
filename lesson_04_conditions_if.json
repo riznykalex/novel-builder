@@ -1,0 +1,273 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-25T20:30:40.947Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0056",
+          "x": -204,
+          "y": -60,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0048",
+              "fields": {
+                "VAR": "заряд",
+                "VALUE": 70
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0049",
+                  "fields": {
+                    "LABEL": "✓ station_bridge.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "blk_0050",
+                      "fields": {
+                        "LABEL": "✓ captain_oleg.png",
+                        "POSITION": "left"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "show_image",
+                          "id": "blk_0051",
+                          "fields": {
+                            "LABEL": "✓ ai_astra.png",
+                            "POSITION": "right"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_text",
+                              "id": "blk_0052",
+                              "fields": {
+                                "SPEAKER": "Капітан Олег",
+                                "TEXT": "Наближається сонячний спалах. Заряд щитів — 40%, а для захисту потрібно щонайменше 60%. Що робимо?"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "choice",
+                                  "id": "blk_0055",
+                                  "inputs": {
+                                    "OPTIONS": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0053",
+                                        "fields": {
+                                          "TEXT": "Перенаправити енергію з освітлення (+30)",
+                                          "TARGET": "Перезарядка"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "blk_0054",
+                                            "fields": {
+                                              "TEXT": "Увімкнути двигуни для маневру (-20)",
+                                              "TARGET": "Маневр"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0059",
+          "x": 444,
+          "y": -36,
+          "fields": {
+            "NAME": "Перезарядка"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0057",
+              "fields": {
+                "VAR": "заряд",
+                "OP": "PLUS",
+                "VALUE": 30
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0058",
+                  "fields": {
+                    "NAME": "Перевірка"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0062",
+          "x": 444,
+          "y": 132,
+          "fields": {
+            "NAME": "Маневр"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0060",
+              "fields": {
+                "VAR": "заряд",
+                "OP": "MINUS",
+                "VALUE": 30
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0061",
+                  "fields": {
+                    "NAME": "Перевірка"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0067",
+          "x": -276,
+          "y": 516,
+          "fields": {
+            "NAME": "Перевірка"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "FByWZOdX[rLwCqzKFW]*",
+              "fields": {
+                "LABEL": "✓ station_bridge.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "T*1g2p@6:P-uo-3!s)P}",
+                  "fields": {
+                    "LABEL": "✓ ai_astra.png",
+                    "POSITION": "right"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "if_go_to_scene",
+                      "id": "rUg5ud*4Bi1G[F1Zl[=3",
+                      "fields": {
+                        "VAR": "заряд",
+                        "OP": "LT",
+                        "VAL": 60,
+                        "TARGET": "Аварія"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "if_show_text",
+                          "id": "blk_0065",
+                          "fields": {
+                            "VAR": "заряд",
+                            "OP": "GTE",
+                            "VAL": 60,
+                            "SPEAKER": "Астра",
+                            "TEXT": "Щити витримали удар! Станція працює у штатному режимі."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "go_to_scene",
+                              "id": "%(*:Fn?o27qbphjB{p3#",
+                              "fields": {
+                                "NAME": "Початок"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0071",
+          "x": 420,
+          "y": 468,
+          "fields": {
+            "NAME": "Аварія"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0068",
+              "fields": {
+                "LABEL": "✓ station_alert.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "~00P0M*D-5Ca,w3G/@4u",
+                  "fields": {
+                    "LABEL": "✓ ai_astra.png",
+                    "POSITION": "right"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0070",
+                      "fields": {
+                        "SPEAKER": "Астра",
+                        "TEXT": "Увага! Заряду не вистачило. Активовано резервне живлення."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "sr$2]b3QKXO[J(Ozpd|%",
+                          "fields": {
+                            "NAME": "Початок"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "blk_0049": "https://i.ibb.co/WvCYcLj2/fcc2a3819af1.png",
+    "blk_0050": "https://i.ibb.co/gZgKt77M/a98e75100fe3.png",
+    "blk_0051": "https://i.ibb.co/jpFSxGz/51c40ae1b811.png",
+    "T*1g2p@6:P-uo-3!s)P}": "https://i.ibb.co/jpFSxGz/51c40ae1b811.png",
+    "FByWZOdX[rLwCqzKFW]*": "https://i.ibb.co/WvCYcLj2/fcc2a3819af1.png",
+    "~00P0M*D-5Ca,w3G/@4u": "https://i.ibb.co/jpFSxGz/51c40ae1b811.png",
+    "blk_0068": "https://i.ibb.co/C36q2cTq/cdf6d5660f93.png"
+  }
+}

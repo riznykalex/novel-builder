@@ -1,0 +1,179 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T00:55:14.606Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "l2_scene_start",
+          "x": -84,
+          "y": -84,
+          "fields": {
+            "NAME": "Старт"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "l2_bg_forest",
+              "fields": {
+                "LABEL": "✓ forest_fork.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "l2_char_drone_1",
+                  "fields": {
+                    "LABEL": "✓ drone.png",
+                    "POSITION": "center"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "l2_txt_1",
+                      "fields": {
+                        "SPEAKER": "Дрон",
+                        "TEXT": "Попереду розвилка. Ліворуч — старий міст, праворуч — підземний тунель. Куди йдемо?"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "choice",
+                          "id": "l2_choice_1",
+                          "inputs": {
+                            "OPTIONS": {
+                              "block": {
+                                "type": "choice_option",
+                                "id": "l2_opt_bridge",
+                                "fields": {
+                                  "TEXT": "Піти через міст",
+                                  "TARGET": "Міст"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "l2_opt_tunnel",
+                                    "fields": {
+                                      "TEXT": "Спуститися в тунель",
+                                      "TARGET": "Тунель"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "l2_scene_bridge",
+          "x": -36,
+          "y": 588,
+          "fields": {
+            "NAME": "Міст"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "l2_bg_bridge",
+              "fields": {
+                "LABEL": "✓ bridge_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "AR8LQwx%xPdtJxB|!~9o",
+                  "fields": {
+                    "LABEL": "✓ drone.png",
+                    "POSITION": "center"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "l2_txt_bridge",
+                      "fields": {
+                        "SPEAKER": "Дрон",
+                        "TEXT": "Міст витримав! Звідси відкривається чудовий краєвид на станцію."
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "0T?OukB,+pujWLu$LQ_@",
+                          "fields": {
+                            "NAME": "Старт"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "l2_scene_tunnel",
+          "x": 156,
+          "y": 324,
+          "fields": {
+            "NAME": "Тунель"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "l2_bg_tunnel",
+              "fields": {
+                "LABEL": "✓ tunnel_bg.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "l2_char_drone_3",
+                  "fields": {
+                    "LABEL": "✓ drone.png",
+                    "POSITION": "center"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "l2_txt_tunnel",
+                      "fields": {
+                        "SPEAKER": "Дрон",
+                        "TEXT": "У тунелі темно, зате ми скоротили шлях на пів години!"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "=AoA9%[uf|r+SJAkU)M/",
+                          "fields": {
+                            "NAME": "Старт"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {
+    "l2_bg_forest": "https://i.ibb.co/DDJFfWw6/52209660cd3a.png",
+    "l2_char_drone_1": "https://i.ibb.co/CspMVfLf/f9710574405c.png",
+    "l2_bg_tunnel": "https://i.ibb.co/Fqyns2Dg/1af9e161bf42.png",
+    "l2_char_drone_3": "https://i.ibb.co/CspMVfLf/f9710574405c.png",
+    "l2_bg_bridge": "https://i.ibb.co/Z1Jwp7Mk/a7777e6f2289.png",
+    "AR8LQwx%xPdtJxB|!~9o": "https://i.ibb.co/CspMVfLf/f9710574405c.png"
+  }
+}

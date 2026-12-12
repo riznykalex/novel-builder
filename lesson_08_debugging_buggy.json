@@ -1,0 +1,186 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T12:00:00.000Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0180",
+          "x": 40,
+          "y": 40,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0173",
+              "fields": {
+                "VAR": "ключі",
+                "VALUE": 0
+              },
+              "next": {
+                "block": {
+                  "type": "set_background",
+                  "id": "blk_0174",
+                  "fields": {
+                    "LABEL": "натисни: glitch_world.png"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "show_image",
+                      "id": "blk_0175",
+                      "fields": {
+                        "LABEL": "натисни: glitch_bot.png",
+                        "POSITION": "center"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0176",
+                          "fields": {
+                            "SPEAKER": "Глітч-бот",
+                            "TEXT": "Ой! У цій грі 4 помилки. Знайди ключ і відкрий портал до чистого світу!"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "choice",
+                              "id": "blk_0179",
+                              "inputs": {
+                                "OPTIONS": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0177",
+                                    "fields": {
+                                      "TEXT": "Шукати ключ",
+                                      "TARGET": "Пошук"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "choice_option",
+                                        "id": "blk_0178",
+                                        "fields": {
+                                          "TEXT": "Спробувати відкрити портал",
+                                          "TARGET": "Кінець"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0184",
+          "x": 460,
+          "y": 40,
+          "fields": {
+            "NAME": "Пошук"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0181",
+              "fields": {
+                "VAR": "Ключі",
+                "OP": "PLUS",
+                "VALUE": 1
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "blk_0182",
+                  "fields": {
+                    "NAME": "Перевірка"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0183",
+                      "fields": {
+                        "SPEAKER": "Глітч-бот",
+                        "TEXT": "Ти знайшов ключ!"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0187",
+          "x": 460,
+          "y": 260,
+          "fields": {
+            "NAME": "Перевірка"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0185",
+              "fields": {
+                "VAR": "ключі",
+                "OP": "GT",
+                "VAL": 1,
+                "TARGET": "Фінал"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0186",
+                  "fields": {
+                    "SPEAKER": "Глітч-бот",
+                    "TEXT": "Портал не відкривається... Потрібен ключ!"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0190",
+          "x": 460,
+          "y": 460,
+          "fields": {
+            "NAME": "Фінал"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0188",
+              "fields": {
+                "LABEL": "натисни: clean_world.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0189",
+                  "fields": {
+                    "SPEAKER": "Глітч-бот",
+                    "TEXT": "Ура! Усі баги виправлено, світ відновлено!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {}
+}

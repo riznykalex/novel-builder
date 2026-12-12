@@ -1,0 +1,522 @@
+{
+  "version": 3,
+  "timestamp": "2026-11-23T12:00:00.000Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "start_scene",
+          "id": "blk_0223",
+          "x": 40,
+          "y": 40,
+          "fields": {
+            "NAME": "Початок"
+          },
+          "next": {
+            "block": {
+              "type": "set_variable",
+              "id": "blk_0219",
+              "fields": {
+                "VAR": "бюджет",
+                "VALUE": 100
+              },
+              "next": {
+                "block": {
+                  "type": "set_variable",
+                  "id": "blk_0220",
+                  "fields": {
+                    "VAR": "екологія",
+                    "VALUE": 50
+                  },
+                  "next": {
+                    "block": {
+                      "type": "set_variable",
+                      "id": "blk_0221",
+                      "fields": {
+                        "VAR": "настрій",
+                        "VALUE": 50
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0222",
+                          "fields": {
+                            "NAME": "Рішення_1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0230",
+          "x": 40,
+          "y": 240,
+          "fields": {
+            "NAME": "Рішення_1"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0224",
+              "fields": {
+                "LABEL": "натисни: city_day.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "blk_0225",
+                  "fields": {
+                    "LABEL": "натисни: olena.png",
+                    "POSITION": "right"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0226",
+                      "fields": {
+                        "SPEAKER": "Радниця Олена",
+                        "TEXT": "Перше рішення — енергетика міста. Яку станцію збудуємо?"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "choice",
+                          "id": "blk_0229",
+                          "inputs": {
+                            "OPTIONS": {
+                              "block": {
+                                "type": "choice_option",
+                                "id": "blk_0227",
+                                "fields": {
+                                  "TEXT": "Сонячні панелі (-40 бюдж, +30 еко)",
+                                  "TARGET": "Сонце"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0228",
+                                    "fields": {
+                                      "TEXT": "Вугільна станція (+30 бюдж, -30 еко)",
+                                      "TARGET": "Вугілля"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0235",
+          "x": 460,
+          "y": 40,
+          "fields": {
+            "NAME": "Сонце"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0231",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "MINUS",
+                "VALUE": 40
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0232",
+                  "fields": {
+                    "VAR": "екологія",
+                    "OP": "PLUS",
+                    "VALUE": 30
+                  },
+                  "next": {
+                    "block": {
+                      "type": "change_variable",
+                      "id": "blk_0233",
+                      "fields": {
+                        "VAR": "настрій",
+                        "OP": "PLUS",
+                        "VALUE": 10
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0234",
+                          "fields": {
+                            "NAME": "Рішення_2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0240",
+          "x": 460,
+          "y": 220,
+          "fields": {
+            "NAME": "Вугілля"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0236",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "PLUS",
+                "VALUE": 30
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0237",
+                  "fields": {
+                    "VAR": "екологія",
+                    "OP": "MINUS",
+                    "VALUE": 30
+                  },
+                  "next": {
+                    "block": {
+                      "type": "change_variable",
+                      "id": "blk_0238",
+                      "fields": {
+                        "VAR": "настрій",
+                        "OP": "MINUS",
+                        "VALUE": 10
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0239",
+                          "fields": {
+                            "NAME": "Рішення_2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0247",
+          "x": 40,
+          "y": 520,
+          "fields": {
+            "NAME": "Рішення_2"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0241",
+              "fields": {
+                "LABEL": "натисни: city_day.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "blk_0242",
+                  "fields": {
+                    "LABEL": "натисни: olena.png",
+                    "POSITION": "right"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "display_text",
+                      "id": "blk_0243",
+                      "fields": {
+                        "SPEAKER": "Радниця Олена",
+                        "TEXT": "Друге рішення — міський транспорт. Що оберемо?"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "choice",
+                          "id": "blk_0246",
+                          "inputs": {
+                            "OPTIONS": {
+                              "block": {
+                                "type": "choice_option",
+                                "id": "blk_0244",
+                                "fields": {
+                                  "TEXT": "Велодоріжки та парки (-30 бюдж, +25 еко)",
+                                  "TARGET": "Парки"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "choice_option",
+                                    "id": "blk_0245",
+                                    "fields": {
+                                      "TEXT": "Нова автострада (-20 бюдж, -20 еко)",
+                                      "TARGET": "Дорога"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0252",
+          "x": 460,
+          "y": 420,
+          "fields": {
+            "NAME": "Парки"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0248",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "MINUS",
+                "VALUE": 30
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0249",
+                  "fields": {
+                    "VAR": "екологія",
+                    "OP": "PLUS",
+                    "VALUE": 25
+                  },
+                  "next": {
+                    "block": {
+                      "type": "change_variable",
+                      "id": "blk_0250",
+                      "fields": {
+                        "VAR": "настрій",
+                        "OP": "PLUS",
+                        "VALUE": 20
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0251",
+                          "fields": {
+                            "NAME": "Оцінка"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0257",
+          "x": 460,
+          "y": 600,
+          "fields": {
+            "NAME": "Дорога"
+          },
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "blk_0253",
+              "fields": {
+                "VAR": "бюджет",
+                "OP": "MINUS",
+                "VALUE": 20
+              },
+              "next": {
+                "block": {
+                  "type": "change_variable",
+                  "id": "blk_0254",
+                  "fields": {
+                    "VAR": "екологія",
+                    "OP": "MINUS",
+                    "VALUE": 20
+                  },
+                  "next": {
+                    "block": {
+                      "type": "change_variable",
+                      "id": "blk_0255",
+                      "fields": {
+                        "VAR": "настрій",
+                        "OP": "PLUS",
+                        "VALUE": 15
+                      },
+                      "next": {
+                        "block": {
+                          "type": "go_to_scene",
+                          "id": "blk_0256",
+                          "fields": {
+                            "NAME": "Оцінка"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0261",
+          "x": 880,
+          "y": 40,
+          "fields": {
+            "NAME": "Оцінка"
+          },
+          "next": {
+            "block": {
+              "type": "if_go_to_scene",
+              "id": "blk_0258",
+              "fields": {
+                "VAR": "екологія",
+                "OP": "GTE",
+                "VAL": 90,
+                "TARGET": "Фінал_Еко"
+              },
+              "next": {
+                "block": {
+                  "type": "if_go_to_scene",
+                  "id": "blk_0259",
+                  "fields": {
+                    "VAR": "екологія",
+                    "OP": "LTE",
+                    "VAL": 30,
+                    "TARGET": "Фінал_Криза"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "blk_0260",
+                      "fields": {
+                        "NAME": "Фінал_Баланс"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0264",
+          "x": 880,
+          "y": 220,
+          "fields": {
+            "NAME": "Фінал_Еко"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0262",
+              "fields": {
+                "LABEL": "натисни: eco_city.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0263",
+                  "fields": {
+                    "SPEAKER": "Радниця Олена",
+                    "TEXT": "Фантастика! Наше місто стало взірцем екології майбутнього!"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0267",
+          "x": 880,
+          "y": 380,
+          "fields": {
+            "NAME": "Фінал_Баланс"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0265",
+              "fields": {
+                "LABEL": "натисни: city_day.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0266",
+                  "fields": {
+                    "SPEAKER": "Радниця Олена",
+                    "TEXT": "Місто розвивається стабільно. Збережено розумний баланс!"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "blk_0270",
+          "x": 880,
+          "y": 540,
+          "fields": {
+            "NAME": "Фінал_Криза"
+          },
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "blk_0268",
+              "fields": {
+                "LABEL": "натисни: smog_city.png"
+              },
+              "next": {
+                "block": {
+                  "type": "display_text",
+                  "id": "blk_0269",
+                  "fields": {
+                    "SPEAKER": "Радниця Олена",
+                    "TEXT": "Екологічна криза! Повітря забруднене, потрібні термінові реформи."
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "imageStore": {}
+}
