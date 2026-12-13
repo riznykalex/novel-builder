@@ -23,25 +23,45 @@
               },
               "next": {
                 "block": {
-                  "type": "set_background",
-                  "id": "blk_0192",
+                  "type": "set_variable",
+                  "id": "fx018",
                   "fields": {
-                    "LABEL": "натисни: library_hall.png"
+                    "VAR": "стелажі",
+                    "VALUE": 0
                   },
                   "next": {
                     "block": {
-                      "type": "display_text",
-                      "id": "blk_0193",
+                      "type": "set_variable",
+                      "id": "fx019",
                       "fields": {
-                        "SPEAKER": "",
-                        "TEXT": "Стара шкільна бібліотека приховує секретний архів. Збери 2 підказки, щоб відкрити його."
+                        "VAR": "каталог",
+                        "VALUE": 0
                       },
                       "next": {
                         "block": {
-                          "type": "go_to_scene",
-                          "id": "blk_0194",
+                          "type": "set_background",
+                          "id": "blk_0192",
                           "fields": {
-                            "NAME": "Зал"
+                            "LABEL": "натисни: library_hall.png"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_text",
+                              "id": "blk_0193",
+                              "fields": {
+                                "SPEAKER": "",
+                                "TEXT": "Стара шкільна бібліотека приховує секретний архів. Збери 2 підказки, щоб відкрити його."
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "go_to_scene",
+                                  "id": "blk_0194",
+                                  "fields": {
+                                    "NAME": "Зал"
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -140,27 +160,50 @@
           },
           "next": {
             "block": {
-              "type": "change_variable",
-              "id": "blk_0204",
+              "type": "if_go_to_scene",
+              "id": "fx020",
               "fields": {
-                "VAR": "підказки",
-                "OP": "PLUS",
-                "VALUE": 1
+                "VAR": "стелажі",
+                "OP": "GTE",
+                "VAL": 1,
+                "TARGET": "Уже_оглянуто"
               },
               "next": {
                 "block": {
-                  "type": "display_text",
-                  "id": "blk_0205",
+                  "type": "change_variable",
+                  "id": "fx021",
                   "fields": {
-                    "SPEAKER": "",
-                    "TEXT": "Між сторінками старого атласу знайдено шифр! (+1 підказка)"
+                    "VAR": "стелажі",
+                    "OP": "PLUS",
+                    "VALUE": 1
                   },
                   "next": {
                     "block": {
-                      "type": "go_to_scene",
-                      "id": "blk_0206",
+                      "type": "change_variable",
+                      "id": "blk_0204",
                       "fields": {
-                        "NAME": "Зал"
+                        "VAR": "підказки",
+                        "OP": "PLUS",
+                        "VALUE": 1
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "blk_0205",
+                          "fields": {
+                            "SPEAKER": "",
+                            "TEXT": "Між сторінками старого атласу знайдено шифр! (+1 підказка)"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "go_to_scene",
+                              "id": "blk_0206",
+                              "fields": {
+                                "NAME": "Зал"
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -179,46 +222,69 @@
           },
           "next": {
             "block": {
-              "type": "repeat_times",
-              "id": "blk_0209",
+              "type": "if_go_to_scene",
+              "id": "fx022",
               "fields": {
-                "TIMES": 2
-              },
-              "inputs": {
-                "DO": {
-                  "block": {
-                    "type": "display_text",
-                    "id": "blk_0208",
-                    "fields": {
-                      "SPEAKER": "",
-                      "TEXT": "Пошук у базі даних бібліотеки..."
-                    }
-                  }
-                }
+                "VAR": "каталог",
+                "OP": "GTE",
+                "VAL": 1,
+                "TARGET": "Уже_оглянуто"
               },
               "next": {
                 "block": {
                   "type": "change_variable",
-                  "id": "blk_0210",
+                  "id": "fx023",
                   "fields": {
-                    "VAR": "підказки",
+                    "VAR": "каталог",
                     "OP": "PLUS",
                     "VALUE": 1
                   },
                   "next": {
                     "block": {
-                      "type": "display_text",
-                      "id": "blk_0211",
+                      "type": "repeat_times",
+                      "id": "blk_0209",
                       "fields": {
-                        "SPEAKER": "",
-                        "TEXT": "Знайдено пароль від архівної кімнати! (+1 підказка)"
+                        "TIMES": 2
+                      },
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "display_text",
+                            "id": "blk_0208",
+                            "fields": {
+                              "SPEAKER": "",
+                              "TEXT": "Пошук у базі даних бібліотеки..."
+                            }
+                          }
+                        }
                       },
                       "next": {
                         "block": {
-                          "type": "go_to_scene",
-                          "id": "blk_0212",
+                          "type": "change_variable",
+                          "id": "blk_0210",
                           "fields": {
-                            "NAME": "Зал"
+                            "VAR": "підказки",
+                            "OP": "PLUS",
+                            "VALUE": 1
+                          },
+                          "next": {
+                            "block": {
+                              "type": "display_text",
+                              "id": "blk_0211",
+                              "fields": {
+                                "SPEAKER": "",
+                                "TEXT": "Знайдено пароль від архівної кімнати! (+1 підказка)"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "go_to_scene",
+                                  "id": "blk_0212",
+                                  "fields": {
+                                    "NAME": "Зал"
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -269,6 +335,34 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "fx026",
+          "fields": {
+            "NAME": "Уже_оглянуто"
+          },
+          "x": 40,
+          "y": 950,
+          "next": {
+            "block": {
+              "type": "display_text",
+              "id": "fx024",
+              "fields": {
+                "SPEAKER": "",
+                "TEXT": "Тут ти вже все оглянув. Пошукай в іншому місці."
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "fx025",
+                  "fields": {
+                    "NAME": "Зал"
                   }
                 }
               }

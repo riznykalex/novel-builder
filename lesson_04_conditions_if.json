@@ -19,7 +19,7 @@
               "id": "blk_0048",
               "fields": {
                 "VAR": "заряд",
-                "VALUE": 70
+                "VALUE": 40
               },
               "next": {
                 "block": {
@@ -135,7 +135,7 @@
               "fields": {
                 "VAR": "заряд",
                 "OP": "MINUS",
-                "VALUE": 30
+                "VALUE": 20
               },
               "next": {
                 "block": {

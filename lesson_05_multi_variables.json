@@ -9,7 +9,7 @@
           "type": "start_scene",
           "id": "blk_0081",
           "x": -324,
-          "y": -108,
+          "y": -804,
           "fields": {
             "NAME": "Початок"
           },
@@ -232,7 +232,7 @@
                                     "type": "choice_option",
                                     "id": "blk_0094",
                                     "fields": {
-                                      "TEXT": "Глибокий аналіз логів (-6 хв)",
+                                      "TEXT": "Глибокий аналіз логів (-5 хв)",
                                       "TARGET": "Логи"
                                     },
                                     "next": {
@@ -242,6 +242,16 @@
                                         "fields": {
                                           "TEXT": "Швидка перевірка камер (-2 хв, +2 довіри)",
                                           "TARGET": "Камери"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "choice_option",
+                                            "id": "fx001",
+                                            "fields": {
+                                              "TEXT": "Повна експертиза сервера (-8 хв)",
+                                              "TARGET": "Експертиза"
+                                            }
+                                          }
                                         }
                                       }
                                     }
@@ -274,7 +284,7 @@
               "fields": {
                 "VAR": "час",
                 "OP": "MINUS",
-                "VALUE": 6
+                "VALUE": 5
               },
               "next": {
                 "block": {
@@ -491,6 +501,35 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "start_scene",
+          "id": "fx004",
+          "fields": {
+            "NAME": "Експертиза"
+          },
+          "x": -324,
+          "y": 1398,
+          "next": {
+            "block": {
+              "type": "change_variable",
+              "id": "fx002",
+              "fields": {
+                "VAR": "час",
+                "OP": "MINUS",
+                "VALUE": 8
+              },
+              "next": {
+                "block": {
+                  "type": "go_to_scene",
+                  "id": "fx003",
+                  "fields": {
+                    "NAME": "Фінал"
                   }
                 }
               }

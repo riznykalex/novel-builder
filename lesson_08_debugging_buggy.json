@@ -100,18 +100,18 @@
               },
               "next": {
                 "block": {
-                  "type": "go_to_scene",
-                  "id": "blk_0182",
+                  "type": "display_text",
+                  "id": "blk_0183",
                   "fields": {
-                    "NAME": "Перевірка"
+                    "SPEAKER": "Глітч-бот",
+                    "TEXT": "Ти знайшов ключ!"
                   },
                   "next": {
                     "block": {
-                      "type": "display_text",
-                      "id": "blk_0183",
+                      "type": "go_to_scene",
+                      "id": "blk_0182",
                       "fields": {
-                        "SPEAKER": "Глітч-бот",
-                        "TEXT": "Ти знайшов ключ!"
+                        "NAME": "Перевірка"
                       }
                     }
                   }
@@ -130,21 +130,30 @@
           },
           "next": {
             "block": {
-              "type": "if_go_to_scene",
-              "id": "blk_0185",
+              "type": "display_text",
+              "id": "blk_0186",
               "fields": {
-                "VAR": "ключі",
-                "OP": "GT",
-                "VAL": 1,
-                "TARGET": "Фінал"
+                "SPEAKER": "Глітч-бот",
+                "TEXT": "Портал не відкривається... Потрібен ключ!"
               },
               "next": {
                 "block": {
-                  "type": "display_text",
-                  "id": "blk_0186",
+                  "type": "if_go_to_scene",
+                  "id": "blk_0185",
                   "fields": {
-                    "SPEAKER": "Глітч-бот",
-                    "TEXT": "Портал не відкривається... Потрібен ключ!"
+                    "VAR": "ключі",
+                    "OP": "GT",
+                    "VAL": 1,
+                    "TARGET": "Фінал"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "go_to_scene",
+                      "id": "fx017",
+                      "fields": {
+                        "NAME": "Початок"
+                      }
+                    }
                   }
                 }
               }

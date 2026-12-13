@@ -26,7 +26,7 @@
                   "type": "display_text",
                   "id": "blk_0272",
                   "fields": {
-                    "SPEAKER": "Опис",
+                    "SPEAKER": "",
                     "TEXT": "Тут починається твоя власна інтерактивна історія!"
                   },
                   "next": {

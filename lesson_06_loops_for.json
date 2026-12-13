@@ -9,7 +9,7 @@
           "type": "start_scene",
           "id": "blk_0126",
           "x": -468,
-          "y": -252,
+          "y": -972,
           "fields": {
             "NAME": "Початок"
           },
@@ -80,6 +80,16 @@
                                                 "fields": {
                                                   "TEXT": "Інтенсив (5 підходів)",
                                                   "TARGET": "Інтенсив"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "choice_option",
+                                                    "id": "fx005",
+                                                    "fields": {
+                                                      "TEXT": "Розминка (2 підходи)",
+                                                      "TARGET": "Розминка"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             }
@@ -496,6 +506,116 @@
               }
             }
           }
+        },
+        {
+          "type": "start_scene",
+          "id": "fx016",
+          "fields": {
+            "NAME": "Розминка"
+          },
+          "x": -468,
+          "y": 822,
+          "next": {
+            "block": {
+              "type": "set_background",
+              "id": "fx006",
+              "fields": {
+                "LABEL": "✓ training_gym.png"
+              },
+              "next": {
+                "block": {
+                  "type": "show_image",
+                  "id": "fx007",
+                  "fields": {
+                    "LABEL": "✓ instructor.png",
+                    "POSITION": "left"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "repeat_times",
+                      "id": "fx008",
+                      "fields": {
+                        "TIMES": 2
+                      },
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "show_image",
+                            "id": "fx009",
+                            "fields": {
+                              "LABEL": "✓ cadet_training1.…",
+                              "POSITION": "center"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "change_variable",
+                                "id": "fx010",
+                                "fields": {
+                                  "VAR": "бали",
+                                  "OP": "PLUS",
+                                  "VALUE": 10
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "change_variable",
+                                    "id": "fx011",
+                                    "fields": {
+                                      "VAR": "втома",
+                                      "OP": "PLUS",
+                                      "VALUE": 15
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "display_text",
+                                        "id": "fx012",
+                                        "fields": {
+                                          "SPEAKER": "Кадет",
+                                          "TEXT": "Є підхід!"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "display_text",
+                                            "id": "fx013",
+                                            "fields": {
+                                              "SPEAKER": "Інструкторка Ірина",
+                                              "TEXT": "Підхід виконано! Тримай темп."
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "display_text",
+                          "id": "fx014",
+                          "fields": {
+                            "SPEAKER": "Кадет",
+                            "TEXT": "Розминку завершено! Перевіряємо показники."
+                          },
+                          "next": {
+                            "block": {
+                              "type": "go_to_scene",
+                              "id": "fx015",
+                              "fields": {
+                                "NAME": "Підсумок"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }
@@ -516,6 +636,9 @@
     "fD~P%ZjAufS3hMafy$x]": "https://i.ibb.co/6J0bpn2B/0ad9d696d3d6.png",
     "wF(+t[?tc=-RD:`f8RWF": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
     "`bJB)G~%ye(wu?_KIO_5": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
-    "Yl^:dmvc3WL6/f2?tI4H": "https://i.ibb.co/j9dwG3gL/c5b0e055cb2e.png"
+    "Yl^:dmvc3WL6/f2?tI4H": "https://i.ibb.co/j9dwG3gL/c5b0e055cb2e.png",
+    "fx006": "https://i.ibb.co/9knknQYG/b3f3dc3e404e.png",
+    "fx007": "https://i.ibb.co/rGGsd2dg/8792302ed65a.png",
+    "fx009": "https://i.ibb.co/7t9QmxfH/f9b732478a5b.png"
   }
 }
