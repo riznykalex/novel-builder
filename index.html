@@ -269,22 +269,33 @@
   #demoModal.open { display: flex; }
   #demoBox {
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 16px; padding: 28px 32px; max-width: 420px; width: 90%;
-    text-align: center; box-shadow: 0 12px 32px var(--shadow);
+    border-radius: 16px; padding: 24px; max-width: 620px; width: 90%;
+    max-height: 82vh; text-align: center; box-shadow: 0 12px 32px var(--shadow);
   }
-  #demoBox h2 { margin-bottom: 10px; color: var(--accent); font-size: 1.3em; }
-  #demoBox p  { color: var(--muted); font-size: .95em; margin-bottom: 22px; line-height: 1.5; }
-  #demoBox button {
-    padding: 10px 24px; margin: 5px;
-    border-radius: 10px; border: 1px solid var(--border);
-    cursor: pointer; font-size: .92em; font-weight: 700;
+  #demoBox h2 { margin-bottom: 18px; color: var(--accent); font-size: 1.3em; }
+  #demoMenu {
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: calc(82vh - 120px); overflow-y: auto;
+    padding-right: 4px;
+  }
+  #demoMenu button {
+    width: 100%; padding: 10px 14px;
+    border-radius: 8px; border: 1px solid var(--border);
+    cursor: pointer; text-align: left; font-size: .92em; font-weight: 700;
     font-family: 'Nunito', 'Segoe UI', sans-serif;
     background: var(--btn-bg); color: var(--text);
     transition: all .18s ease;
   }
-  #demoBox button.ok { background: var(--accent); border-color: var(--accent); color: #fff; }
-  #demoBox button.ok:hover { background: var(--accent-hover); transform: translateY(-1px); }
-  #demoBox button:hover:not(.ok) { background: var(--btn-hover); transform: translateY(-1px); }
+  #demoMenu button:hover { background: var(--btn-hover); border-color: var(--accent); }
+  #demoMenu button.general { background: var(--accent); border-color: var(--accent); color: #fff; text-align: center; }
+  #demoMenu button.general:hover { background: var(--accent-hover); }
+  #demoMenu .lesson-heading {
+    margin: 10px 0 2px; color: var(--muted); font-size: .82em;
+    font-weight: 800; text-align: left;
+  }
+  #demoMenu button.cancel-demo {
+    margin-top: 8px; text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -332,10 +343,23 @@
 
 <div id="demoModal">
   <div id="demoBox">
-    <h2>🎓 Демо-проєкт</h2>
-    <p>Завантажити приклад сцени з діалогом, вибором гравця та розгалуженням? Поточний робочий простір буде очищено.</p>
-    <button class="ok" onclick="confirmDemo()">Завантажити</button>
-    <button onclick="document.getElementById('demoModal').classList.remove('open')">Скасувати</button>
+    <h2>🎓 Демо-проєкти</h2>
+    <div id="demoMenu">
+      <button class="general" onclick="confirmDemo('sample_novel.json', 'Загальна демонстрація')">Загальна демонстрація</button>
+      <div class="lesson-heading">Уроки:</div>
+      <button onclick="confirmDemo('lesson_01_linear.json', '1. Лінійний алгоритм')">1. Лінійний алгоритм</button>
+      <button onclick="confirmDemo('lesson_02_branching.json', '2. Розгалуження за вибором')">2. Розгалуження за вибором</button>
+      <button onclick="confirmDemo('lesson_03_variables.json', '3. Змінні та стан програми')">3. Змінні та стан програми</button>
+      <button onclick="confirmDemo('lesson_04_conditions_if.json', '4. Умовне розгалуження if')">4. Умовне розгалуження `if`</button>
+      <button onclick="confirmDemo('lesson_05_multi_variables.json', '5. Робота з кількома змінними')">5. Робота з кількома змінними</button>
+      <button onclick="confirmDemo('lesson_06_loops_for.json', '6. Цикл із лічильником for')">6. Цикл із лічильником `for`</button>
+      <button onclick="confirmDemo('lesson_07_loops_while.json', '7. Цикл із умовою while')">7. Цикл із умовою `while`</button>
+      <button onclick="confirmDemo('lesson_08_debugging_buggy.json', '8. Налагодження алгоритмів')">8. Налагодження алгоритмів</button>
+      <button onclick="confirmDemo('lesson_09_modularity.json', '9. Декомпозиція та модульність')">9. Декомпозиція та модульність</button>
+      <button onclick="confirmDemo('lesson_10_eco_city.json', '10. Скінченні автомати та баланс')">10. Скінченні автомати та баланс</button>
+      <button onclick="confirmDemo('lesson_11_starter_template.json', '11. Проєктний практикум (стартовий каркас)')">11. Проєктний практикум (стартовий каркас)</button>
+      <button class="cancel-demo" onclick="document.getElementById('demoModal').classList.remove('open')">Скасувати</button>
+    </div>
   </div>
 </div>
 
@@ -1050,12 +1074,18 @@ function loadDemo() {
   document.getElementById("demoModal").classList.add("open");
 }
 
-async function confirmDemo() {
+async function confirmDemo(filename, title) {
   document.getElementById("demoModal").classList.remove("open");
-  showToast("⏳ Завантаження демо...");
+  showToast("⏳ Завантаження: " + title + "...");
   try {
-    const res = await fetch("https://raw.githubusercontent.com/riznykalex/novel-builder/refs/heads/main/sample_novel.json");
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    let res;
+    try {
+      res = await fetch("./" + filename, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    } catch (localError) {
+      res = await fetch("https://raw.githubusercontent.com/riznykalex/novel-builder/refs/heads/main/" + filename, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    }
     const project = await res.json();
 
     workspace.clear();
@@ -1070,9 +1100,9 @@ async function confirmDemo() {
     }
 
     startNovel();
-    showToast("✓ Демо завантажено");
+    showToast("✓ Завантажено: " + title);
   } catch(err) {
-    showToast("⚠ Не вдалося завантажити демо: " + err.message);
+    showToast("⚠ Не вдалося завантажити " + title + ": " + err.message);
     console.error(err);
   }
 }
