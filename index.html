@@ -272,6 +272,23 @@
     font: inherit;
   }
 
+  #textbox { position: relative; padding-left: 34px; height: 190px; flex-shrink: 0; }
+  /* висота поля стала: довгий текст прокручується всередині */
+  #text {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere;
+    scrollbar-width: thin; scrollbar-color: #64748b transparent;
+  }
+  #nextBtn { flex-shrink: 0; }
+  #backBtn {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 28px;
+    background: none; border: none; cursor: pointer;
+    color: #94a3b8; font-size: 30px; font-family: inherit;
+    opacity: 0; transition: opacity .18s ease, background .18s ease;
+  }
+  #backBtn:hover, #backBtn:focus-visible { opacity: 1; background: rgba(148,163,184,.18); }
+  #backBtn[hidden] { display: none; }
+  @media (hover: none) { #backBtn { opacity: .4; } }
+
   /* status bar */
   #statusBar {
     background: var(--surface); border-top: 1px solid var(--border);
@@ -362,6 +379,7 @@
         <div id="choices"></div>
       </div>
       <div id="textbox" title="Натисніть, щоб змінити кольори">
+        <button id="backBtn" type="button" title="Назад" aria-label="Назад" onclick="goBack()" hidden>‹</button>
         <div id="speaker"></div>
         <div id="text">Натисніть ▶ Запустити або додайте блоки для перегляду.</div>
         <button id="nextBtn" style="display:none" onclick="onNext()">Далі →</button>
@@ -739,7 +757,7 @@ function applyTextStyle(style) {
 applyTextStyle();
 
 document.getElementById('textbox').addEventListener('click', e => {
-  if (e.target.id !== 'nextBtn') document.getElementById('stylePanel').hidden = false;
+  if (!e.target.closest('button')) document.getElementById('stylePanel').hidden = false;
 });
 document.getElementById('textColor').addEventListener('input', e =>
   applyTextStyle({ ...textStyle, color: e.target.value }));
@@ -899,16 +917,102 @@ function showChoices(options) {
   document.getElementById("nextBtn").style.display = "none";
   document.getElementById("speaker").innerText = "";
   document.getElementById("text").innerText = "";
+  shownOptions = options;
   const div = document.getElementById("choices");
   div.innerHTML = "";
   options.forEach(opt => {
     const btn = document.createElement("button");
     btn.textContent = opt.text;
-    btn.onclick = () => goToScene(opt.target);
+    btn.onclick = () => pickChoice(opt.target);
     div.appendChild(btn);
   });
   div.classList.add("visible");
   waitingForUser = true;
+}
+
+// ══════════════════════════════════════════════════════════════
+// STEP BACK — ці функції копіюються і в експортовану гру
+// ══════════════════════════════════════════════════════════════
+let pastSteps = [];     // знімки стану на кожній зупинці, які гравець уже пройшов
+let shownOptions = [];  // варіанти поточного вибору
+
+function viewState() {
+  const el = id => document.getElementById(id);
+  return {
+    background: el('background').style.backgroundImage,
+    slots: ['left','center','right'].map(p => el('slot-' + p).innerHTML),
+    speaker: el('speaker').innerText,
+    text: el('text').innerText,
+    next: el('nextBtn').style.display,
+    options: el('choices').classList.contains('visible') && el('choices').children.length ? shownOptions : null
+  };
+}
+
+function takeSnapshot() {
+  return { view: viewState(), variables: { ...variables }, queue: execQueue.slice(), index: execIndex, scene: currentScene };
+}
+
+function updateBackBtn() {
+  document.getElementById('backBtn').hidden = !pastSteps.length;
+}
+
+function resetHistory() {
+  pastSteps = [];
+  updateBackBtn();
+}
+
+function onNext() {
+  const step = takeSnapshot();
+  document.getElementById('nextBtn').style.display = 'none';
+  runNext();
+  // кінець сцени без змін на екрані не рахується окремим кроком
+  const same = JSON.stringify({ ...viewState(), next: '' }) === JSON.stringify({ ...step.view, next: '' });
+  if (!same || execIndex < execQueue.length || step.scene !== currentScene) pastSteps.push(step);
+  updateBackBtn();
+}
+
+function pickChoice(target) {
+  if (scenes[target]) pastSteps.push(takeSnapshot());
+  goToScene(target);
+  updateBackBtn();
+}
+
+function goBack() {
+  const step = pastSteps.pop();
+  if (!step) return;
+  const el = id => document.getElementById(id);
+  const view = step.view;
+  variables = { ...step.variables };
+  execQueue = step.queue.slice();
+  execIndex = step.index;
+  currentScene = step.scene;
+  el('choices').innerHTML = '';
+  el('choices').classList.remove('visible');
+  if (view.options) showChoices(view.options);
+  el('background').style.backgroundImage = view.background;
+  ['left','center','right'].forEach((p, i) => el('slot-' + p).innerHTML = view.slots[i]);
+  document.querySelectorAll('.slot img').forEach(img => img.style.animation = 'none');
+  el('speaker').innerText = view.speaker;
+  el('text').innerText = view.text;
+  el('nextBtn').style.display = view.next;
+  updateBackBtn();
+  if (typeof afterBack === 'function') afterBack();
+}
+
+function onBackKey(e) {
+  // не перехоплюємо стрілку під час роботи з блоками чи полями
+  if (e.key === 'ArrowLeft' && (e.target === document.body || e.target.closest('#textbox, #choices'))) goBack();
+}
+document.addEventListener('keydown', onBackKey);
+new MutationObserver(() => document.getElementById('text').scrollTop = 0)
+  .observe(document.getElementById('text'), { childList: true });
+
+// лише для редактора: заглушка фону та статус-бар
+function afterBack() {
+  document.getElementById('bg-placeholder').style.display =
+    document.getElementById('background').style.backgroundImage ? 'none' : 'flex';
+  document.getElementById('stScene').textContent = currentScene || '—';
+  updateVarDisplay();
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -926,13 +1030,6 @@ function goToScene(name) {
   document.getElementById("stScene").textContent = name;
   execQueue = scenes[name].slice(); // copy
   execIndex = 0;
-  waitingForUser = false;
-  runNext();
-}
-
-// Called after user presses "Далі" or a choice — continues execution
-function onNext() {
-  document.getElementById("nextBtn").style.display = "none";
   waitingForUser = false;
   runNext();
 }
@@ -1078,6 +1175,7 @@ function executeBlock(block) {
 // ══════════════════════════════════════════════════════════════
 function startNovel() {
   variables = {};
+  resetHistory();
   updateVarDisplay();
   buildScenes();
   const first = Object.keys(scenes)[0];
@@ -1154,6 +1252,7 @@ function clearWorkspace() {
     imageStore = {};
     applyTextStyle();
     clearPreview();
+    resetHistory();
     document.getElementById("text").innerText = "";
     document.getElementById("stScene").textContent = "—";
     document.getElementById("stVars").textContent = "—";
@@ -1236,6 +1335,9 @@ function exportGame() {
   const firstScene = Object.keys(scenesData)[0];
   const gameData = JSON.stringify({ scenes: scenesData, first: firstScene }, null, 2)
     .replace(/<\/script>/gi, '<\\/script>');
+
+  const backCode = [viewState, takeSnapshot, updateBackBtn, onNext, pickChoice, goBack, onBackKey]
+    .map(String).join('\n\n');
 
   const exported = `<!DOCTYPE html>
 <html lang="uk">
@@ -1333,6 +1435,22 @@ function exportGame() {
     transition: all .18s ease;
   }
   #choices button:hover { background: rgba(71, 85, 105, .94); border-color: #ec4899; color: #ec4899; transform: translateY(-2px); }
+  #textbox { position: relative; padding-left: 34px; height: 190px; flex-shrink: 0; }
+  /* висота поля стала: довгий текст прокручується всередині */
+  #text {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere;
+    scrollbar-width: thin; scrollbar-color: #64748b transparent;
+  }
+  #nextBtn { flex-shrink: 0; }
+  #backBtn {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 28px;
+    background: none; border: none; cursor: pointer;
+    color: #94a3b8; font-size: 30px; font-family: inherit;
+    opacity: 0; transition: opacity .18s ease, background .18s ease;
+  }
+  #backBtn:hover, #backBtn:focus-visible { opacity: 1; background: rgba(148,163,184,.18); }
+  #backBtn[hidden] { display: none; }
+  @media (hover: none) { #backBtn { opacity: .4; } }
 </style>
 </head>
 <body>
@@ -1347,6 +1465,7 @@ function exportGame() {
     <div id="choices"></div>
   </div>
   <div id="textbox">
+    <button id="backBtn" type="button" title="Назад" aria-label="Назад" onclick="goBack()" hidden>‹</button>
     <div id="speaker"></div>
     <div id="text"></div>
     <button id="nextBtn" style="display:none" onclick="onNext()">Далі →</button>
@@ -1359,6 +1478,30 @@ let scenes    = GAME.scenes;
 let variables = {};
 let execQueue = [];
 let execIndex = 0;
+let currentScene = null;
+let pastSteps = [];
+let shownOptions = [];
+
+${backCode}
+document.addEventListener('keydown', onBackKey);
+new MutationObserver(() => document.getElementById('text').scrollTop = 0)
+  .observe(document.getElementById('text'), { childList: true });
+
+function showChoices(options) {
+  shownOptions = options;
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('speaker').innerText = '';
+  document.getElementById('text').innerText = '';
+  const div = document.getElementById('choices');
+  div.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.textContent = opt.text;
+    btn.onclick = () => pickChoice(opt.target);
+    div.appendChild(btn);
+  });
+  div.classList.add('visible');
+}
 
 function clearPreview() {
   document.getElementById('background').style.backgroundImage = '';
@@ -1373,6 +1516,7 @@ function clearPreview() {
 function goToScene(name) {
   if (!scenes[name]) { console.warn('Сцена не знайдена:', name); return; }
   clearPreview();
+  currentScene = name;
   execQueue = scenes[name].slice();
   execIndex = 0;
   runNext();
@@ -1384,11 +1528,6 @@ function runNext() {
     if (execBlock(b)) return;
   }
   document.getElementById('nextBtn').style.display = 'none';
-}
-
-function onNext() {
-  document.getElementById('nextBtn').style.display = 'none';
-  runNext();
 }
 
 function evalCond(varName, op, val) {
@@ -1456,21 +1595,9 @@ function execBlock(b) {
     case 'go_to_scene':
       goToScene(b.target);
       return true;
-    case 'choice': {
-      document.getElementById('nextBtn').style.display = 'none';
-      document.getElementById('speaker').innerText = '';
-      document.getElementById('text').innerText = '';
-      const div = document.getElementById('choices');
-      div.innerHTML = '';
-      b.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.textContent = opt.text;
-        btn.onclick = () => goToScene(opt.target);
-        div.appendChild(btn);
-      });
-      div.classList.add('visible');
+    case 'choice':
+      showChoices(b.options);
       return true;
-    }
     default: return false;
   }
 }
