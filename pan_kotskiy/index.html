@@ -1,1 +1,893 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інтерактивна історія</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0f172a; color: #f8fafc;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  #wrapper {
+    width: 720px; max-width: 100%;
+    display: flex; flex-direction: column;
+    box-shadow: 0 12px 48px rgba(0,0,0,.6);
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  #game {
+    width: 100%;
+    aspect-ratio: 16/10;
+    position: relative; background: #000;
+    overflow: hidden;
+  }
+  #background {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: background-image .4s ease-in-out;
+  }
+  #slots {
+    position: absolute; inset: 0;
+    display: flex;
+    z-index: 1;
+  }
+  .slot {
+    flex: 1; height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .slot img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; display: block;
+    animation: fadeUp .35s ease-out forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  #textbox {
+    background: #070623eb;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 18px 22px 16px; min-height: 155px;
+    display: flex; flex-direction: column;
+  }
+  #speaker { font-weight: 800; font-size: .95em; color: #8b5cf6; margin-bottom: 6px; min-height: 20px; }
+  #text { font-size: 1.02em; line-height: 1.6; min-height: 60px; color: #f8fafc; }
+  #nextBtn {
+    align-self: flex-end; margin-top: 12px;
+    padding: 8px 22px; background: #8b5cf6;
+    color: #fff; border: none; border-radius: 9px;
+    cursor: pointer; font-size: .92em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: all .18s ease;
+  }
+  #nextBtn:hover { background: #7c3aed; transform: translateX(3px); }
+  #choices {
+    display: none;
+    position: absolute; z-index: 20;
+    top: 0; left: 0; right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column; gap: 10px;
+    padding: 20px;
+  }
+  #choices.visible { display: flex; }
+  #choices button {
+    padding: 12px 20px; background: rgba(30, 41, 59, .86);
+    color: #f8fafc; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; cursor: pointer; text-align: center;
+    font-size: .98em; font-weight: 700;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    backdrop-filter: blur(10px);
+    min-width: 55%;
+    transition: all .18s ease;
+  }
+  #choices button:hover { background: rgba(71, 85, 105, .94); border-color: #ec4899; color: #ec4899; transform: translateY(-2px); }
+  #textbox { position: relative; padding-left: 34px; height: 190px; flex-shrink: 0; }
+  /* висота поля стала: довгий текст прокручується всередині */
+  #text {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere;
+    scrollbar-width: thin; scrollbar-color: #64748b transparent;
+  }
+  #nextBtn { flex-shrink: 0; }
+  #backBtn {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 28px;
+    background: none; border: none; cursor: pointer;
+    color: #94a3b8; font-size: 30px; font-family: inherit;
+    opacity: 0; transition: opacity .18s ease, background .18s ease;
+  }
+  #backBtn:hover, #backBtn:focus-visible { opacity: 1; background: rgba(148,163,184,.18); }
+  #backBtn[hidden] { display: none; }
+  @media (hover: none) { #backBtn { opacity: .4; } }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <div id="game">
+    <div id="background"></div>
+    <div id="slots">
+      <div class="slot" id="slot-left"></div>
+      <div class="slot" id="slot-center"></div>
+      <div class="slot" id="slot-right"></div>
+    </div>
+    <div id="choices"></div>
+  </div>
+  <div id="textbox">
+    <button id="backBtn" type="button" title="Назад" aria-label="Назад" onclick="goBack()" hidden>‹</button>
+    <div id="speaker"></div>
+    <div id="text"></div>
+    <button id="nextBtn" style="display:none" onclick="onNext()">Далі →</button>
+  </div>
+</div>
+<script>
+const GAME = {
+  "scenes": {
+    "Початок": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/vynfTJ4/971f0bb8b14b.png"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Жив собі в одному селі кіт. Був він пухнастий, поважний і дуже любив, коли до нього зверталися «пане». Та одного дня господар вирішив, що більше не годуватиме кота, і відніс його до лісу."
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/kgvxrb25/201898b9842b.png",
+        "position": "center"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Оце так гостина! Ні тобі сметани, ні теплого місця. Доведеться шукати долі в лісі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Іде Пан Коцький лісовою стежкою, аж назустріч йому виходить Лис."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Зустріч із Лисом"
+      }
+    ],
+    "План Лиса": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/ccwBFDfr/8b968230bc52.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/V0h2hdJT/79b698d14b9e.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/kgvxrb25/201898b9842b.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Послухайте уважно. Я розповім усім, що ви — найстрашніший звір у лісі. Нехай ніхто не наважиться вас образити!"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Але ж я зовсім не страшний. Я звичайний кіт."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Тс-с! Не руйнуйте гарної історії. Іноді досить грізного вигляду та поважного мовчання."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Кіт погоджується спробувати. Лис веде його на галявину, де збираються лісові мешканці."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Лісова рада"
+      }
+    ],
+    "Самостійна мандрівка": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/Q3052X2H/6466b3683746.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/kgvxrb25/201898b9842b.png",
+        "position": "center"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Ні, Лисе. Я не хочу нікого лякати. Краще сам знайду собі місце в цьому лісі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Кіт рушає далі й допомагає Ведмедеві вибратися зі старої мотузки. Вдячний Ведмідь запрошує його познайомитися з усіма мешканцями лісу — серед них будуть і Вовк, і Кабан, і Заєць."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Зустріч із Ведмедем"
+      }
+    ],
+    "Фінал Дружба": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/N2sKJtDq/9355e99e05b7.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/kgvxrb25/201898b9842b.png",
+        "position": "center"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/BKjKF0PG/e5aee4fb1eeb.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/3YTsV0XZ/4402ed7b3b39.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Не бійтеся. Я не збираюся нікого кривдити. Я звичайний кіт і хочу жити з усіма в мирі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Ведмідь",
+        "text": "Тоді сідай до нашого вогнища! Нам потрібні не страшні сусіди, а добрі друзі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Вовк",
+        "text": "Виходить, ми даремно тебе боялися. Пробач за підозри, пане Коцький."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Кабан",
+        "text": "Залишайся з нами! У лісі вистачить місця для всіх, хто приходить із добром."
+      },
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/s9Gf8Swc/8d78d6d192f1.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/rf5f11dC/98ae1a888273.png",
+        "position": "center"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/TD69tTF3/e51f635a21a0.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Заєць",
+        "text": "Ура! Тепер я теж сміливо підійду до вогнища — я приніс хрусткої моркви для всіх."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Пробач, пане Коцький, що хотів прикрасити правду. Тепер я бачу: чесність краща за хитрощі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Звірі запросили Кота на гостину. Відтоді вони часто збиралися разом, а Пан Коцький знайшов у лісі справжніх друзів."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Фінал",
+        "text": "Кінець: Пан Коцький обрав чесність і здобув дружбу."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Знову"
+      }
+    ],
+    "Фінал Мандрівник": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/N2sKJtDq/9355e99e05b7.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/kgvxrb25/201898b9842b.png",
+        "position": "center"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Дякую за гостину, але попереду ще стільки незвіданих стежок! Я хочу побачити, що ховається за тим пагорбом."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Кіт попрощався зі звірами й вирушив углиб лісу. Він більше не шукав чужої слави й не боявся самостійно приймати рішення."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Фінал",
+        "text": "Кінець: Пан Коцький став вільним мандрівником і відкрив для себе великий ліс."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Знову"
+      }
+    ],
+    "Зустріч із Лисом": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/Q3052X2H/6466b3683746.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/84BW4b7w/d3b3ed9b98c7.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/S4bLP3rT/4ad36924d6cc.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Доброго дня, пане незнайомцю! Я — Лис. А хто ви такий і чому такий поважний?"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Я Пан Коцький. Шукаю собі затишне місце та добрих сусідів."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "О, у нашому лісі саме бракує такого поважного пана! Маю одну думку. Ходімо зі мною — познайомлю вас зі звірами."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Лис пропонує Котові вирішити, як діяти далі."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "«Гаразд, Лисе. Покладаюся на тебе»",
+            "target": "План Лиса"
+          },
+          {
+            "text": "«Спершу поясни, що ти задумав»",
+            "target": "Наміри Лиса"
+          },
+          {
+            "text": "«Дякую, але я піду власною дорогою»",
+            "target": "Самостійна мандрівка"
+          }
+        ]
+      }
+    ],
+    "Зустріч із Ведмедем": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/7NRyDwrT/0806dea29bb9.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/3YTsV0XZ/4402ed7b3b39.png",
+        "position": "right"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/rf5f11dC/98ae1a888273.png",
+        "position": "left"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Ведмідь",
+        "text": "Ой лишенько! Ніяк не можу вибратися. Хто-небудь, допоможіть!"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Не хвилюйся, Ведмедю. Я маленький, зате спритний. Зараз перегризу мотузку."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Кіт допомагає Ведмедеві звільнитися. Ведмідь дякує й запрошує нового знайомого на галявину до інших звірів."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Ведмідь",
+        "text": "Ти вчинив по-доброму, пане Коцький. Ходімо, я познайомлю тебе з лісовою громадою."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Лісова рада"
+      }
+    ],
+    "Наміри Лиса": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/ccwBFDfr/8b968230bc52.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/84BW4b7w/d3b3ed9b98c7.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/S4bLP3rT/4ad36924d6cc.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Чому ти хочеш представити мене страшним звіром? Мені не потрібні ні страх, ні сварки."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Правду кажучи, я сам трохи побоююся інших звірів. Якщо вони поважатимуть вас, то й мене не чіпатимуть."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Отже, ти шукаєш захисту? Краще скажи про це прямо, ніж вигадуй небилиці."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Мабуть, ви маєте рацію, пане Коцький. Спробуймо познайомитися з усіма без обману."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Лис вирішує розповісти звірам правду й запрошує Кота на лісову галявину."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Лісова рада"
+      }
+    ],
+    "Лісова рада": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/7NRyDwrT/0806dea29bb9.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/hJpLcz2J/52dfea18e596.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/FLM1YwKS/91a6f40c8c47.png",
+        "position": "center"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/rfcwMzj5/64d996e39799.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "На галявині зібралися Вовк, Ведмідь і Кабан. Лис привів Пана Коцького, і звірі одразу почали перешіптуватися: кожен хотів побачити, що це за незвичайний гість."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Вовк",
+        "text": "Я Вовк. Не поспішаймо підходити ближче. Пане Коцький, покажи, чи справді ти такий страшний, як про тебе розповідають."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Це Пан Коцький! Він незвичайний гість. Прошу, поводьтеся чемно."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Кабан",
+        "text": "Я Кабан. Чув, що ти, пане Коцький, такий грізний, що навіть Лис тебе остерігається. Чи це правда?"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Ведмідь",
+        "text": "Я вже познайомився з ним. Він не схожий на небезпечного звіра, але має добре серце."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Раптом у кущах щось голосно тріщить, і на галявину вискакує Заєць. Звірі завмирають і чекають, що зробить Пан Коцький."
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/cSk6DFZd/c171872dbf8d.png",
+        "position": "center"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Заєць",
+        "text": "Ой, вибачте за шум! Я просто хотів подивитися на грізного гостя, але тепер сам не знаю, чи варто залишатися."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Кабан",
+        "text": "Ну що ж, пане Коцький, ми всі дивимося на тебе. Як ти відповіси?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Розпушити шерсть і грізно нявкнути",
+            "target": "Фінал Слава"
+          },
+          {
+            "text": "Спокійно пояснити, що боятися нічого",
+            "target": "Фінал Дружба"
+          },
+          {
+            "text": "Попрощатися й піти досліджувати ліс",
+            "target": "Фінал Мандрівник"
+          }
+        ]
+      }
+    ],
+    "Фінал Слава": [
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/N2sKJtDq/9355e99e05b7.png"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/dJHdNVTg/f098818c2dff.png",
+        "position": "center"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/hJpLcz2J/52dfea18e596.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/0x4QvQF/eb0986262359.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Пан Коцький розпушив хвіст і голосно нявкнув: «Мя-а-ав!» Вовк і Кабан так перелякалися несподіваного звуку, що кинулися навтьоки, а за ними розбіглися й інші звірі."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Лис",
+        "text": "Оце так сила! Тепер усі знатимуть, який ти грізний пан!"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Вовк",
+        "text": "Рятуйте! Це не кіт, а справжнє лісове страхіття!"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Кабан",
+        "text": "Я такого нявкання зроду не чув! Ховаймося мерщій!"
+      },
+      {
+        "type": "hide_characters"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/zh9nJLXf/189418359c30.png",
+        "position": "left"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/dJHdNVTg/f098818c2dff.png",
+        "position": "center"
+      },
+      {
+        "type": "show_image",
+        "url": "https://i.ibb.co/S4bLP3rT/4ad36924d6cc.png",
+        "position": "right"
+      },
+      {
+        "type": "display_text",
+        "speaker": "Заєць",
+        "text": "Мої вуха ще й досі дзвенять! Краще я зачекаю в кущах, поки все вляжеться."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Пан Коцький",
+        "text": "Я й не думав нікого лякати. Просто хотів показати, що мене не слід недооцінювати."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Оповідач",
+        "text": "Відтоді звірі обходили Пана Коцького стороною, а Заєць прислухався до кожного шереху. Та Кіт іноді сумував за справжньою дружбою."
+      },
+      {
+        "type": "display_text",
+        "speaker": "Фінал",
+        "text": "Кінець: Пан Коцький здобув славу найстрашнішого мешканця лісу."
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Знову"
+      }
+    ],
+    "Знову": [
+      {
+        "type": "set_background",
+        "url": "https://i.ibb.co/HptNSRZ6/3847e0e445df.png"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "text": "Грати ще раз",
+            "target": "Початок"
+          }
+        ]
+      },
+      {
+        "type": "go_to_scene",
+        "target": "Початок"
+      }
+    ]
+  },
+  "first": "Початок"
+};
 
+let scenes    = GAME.scenes;
+let variables = {};
+let execQueue = [];
+let execIndex = 0;
+let currentScene = null;
+let pastSteps = [];
+let shownOptions = [];
+
+function viewState() {
+  const el = id => document.getElementById(id);
+  return {
+    background: el('background').style.backgroundImage,
+    slots: ['left','center','right'].map(p => el('slot-' + p).innerHTML),
+    speaker: el('speaker').innerText,
+    text: el('text').innerText,
+    next: el('nextBtn').style.display,
+    options: el('choices').classList.contains('visible') && el('choices').children.length ? shownOptions : null
+  };
+}
+
+function takeSnapshot() {
+  return { view: viewState(), variables: { ...variables }, queue: execQueue.slice(), index: execIndex, scene: currentScene };
+}
+
+function updateBackBtn() {
+  document.getElementById('backBtn').hidden = !pastSteps.length;
+}
+
+function onNext() {
+  const step = takeSnapshot();
+  document.getElementById('nextBtn').style.display = 'none';
+  runNext();
+  // кінець сцени без змін на екрані не рахується окремим кроком
+  const same = JSON.stringify({ ...viewState(), next: '' }) === JSON.stringify({ ...step.view, next: '' });
+  if (!same || execIndex < execQueue.length || step.scene !== currentScene) pastSteps.push(step);
+  updateBackBtn();
+}
+
+function pickChoice(target) {
+  if (scenes[target]) pastSteps.push(takeSnapshot());
+  goToScene(target);
+  updateBackBtn();
+}
+
+function goBack() {
+  const step = pastSteps.pop();
+  if (!step) return;
+  const el = id => document.getElementById(id);
+  const view = step.view;
+  variables = { ...step.variables };
+  execQueue = step.queue.slice();
+  execIndex = step.index;
+  currentScene = step.scene;
+  el('choices').innerHTML = '';
+  el('choices').classList.remove('visible');
+  if (view.options) showChoices(view.options);
+  el('background').style.backgroundImage = view.background;
+  ['left','center','right'].forEach((p, i) => el('slot-' + p).innerHTML = view.slots[i]);
+  document.querySelectorAll('.slot img').forEach(img => img.style.animation = 'none');
+  el('speaker').innerText = view.speaker;
+  el('text').innerText = view.text;
+  el('nextBtn').style.display = view.next;
+  updateBackBtn();
+  if (typeof afterBack === 'function') afterBack();
+}
+
+function onBackKey(e) {
+  // не перехоплюємо стрілку під час роботи з блоками чи полями
+  if (e.key === 'ArrowLeft' && (e.target === document.body || e.target.closest('#textbox, #choices'))) goBack();
+}
+document.addEventListener('keydown', onBackKey);
+new MutationObserver(() => document.getElementById('text').scrollTop = 0)
+  .observe(document.getElementById('text'), { childList: true });
+
+function showChoices(options) {
+  shownOptions = options;
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('speaker').innerText = '';
+  document.getElementById('text').innerText = '';
+  const div = document.getElementById('choices');
+  div.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.textContent = opt.text;
+    btn.onclick = () => pickChoice(opt.target);
+    div.appendChild(btn);
+  });
+  div.classList.add('visible');
+}
+
+function clearPreview() {
+  document.getElementById('background').style.backgroundImage = '';
+  ['left','center','right'].forEach(p => document.getElementById('slot-'+p).innerHTML = '');
+  document.getElementById('text').innerText    = '';
+  document.getElementById('speaker').innerText = '';
+  const ch = document.getElementById('choices');
+  ch.innerHTML = ''; ch.classList.remove('visible');
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function goToScene(name) {
+  if (!scenes[name]) { console.warn('Сцена не знайдена:', name); return; }
+  clearPreview();
+  currentScene = name;
+  execQueue = scenes[name].slice();
+  execIndex = 0;
+  runNext();
+}
+
+function runNext() {
+  while (execIndex < execQueue.length) {
+    const b = execQueue[execIndex++];
+    if (execBlock(b)) return;
+  }
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function evalCond(varName, op, val) {
+  const v = variables[varName] ?? 0;
+  if (op==='LT')  return v <  val;
+  if (op==='LTE') return v <= val;
+  if (op==='EQ')  return v == val;
+  if (op==='GT')  return v >  val;
+  if (op==='GTE') return v >= val;
+  return false;
+}
+
+function execBlock(b) {
+  switch (b.type) {
+    case 'set_background':
+      if (b.url) {
+        document.getElementById('background').style.backgroundImage = `url('${b.url}')`;
+      }
+      return false;
+    case 'show_image':
+      if (b.url) {
+        const slot = document.getElementById('slot-' + b.position);
+        const img = document.createElement('img');
+        img.src = b.url;
+        slot.appendChild(img);
+      }
+      return false;
+    case 'hide_characters':
+      ['left','center','right'].forEach(p => document.getElementById('slot-'+p).innerHTML = '');
+      return false;
+    case 'display_text':
+      document.getElementById('speaker').innerText = b.speaker || '';
+      document.getElementById('text').innerText    = b.text;
+      document.getElementById('nextBtn').style.display = 'block';
+      document.getElementById('choices').innerHTML = '';
+      return true;
+    case 'set_variable':
+      variables[b.var] = b.value;
+      return false;
+    case 'change_variable':
+      variables[b.var] = (variables[b.var] || 0) + (b.op === 'PLUS' ? b.value : -b.value);
+      return false;
+    case 'if_show_text':
+      if (evalCond(b.var, b.op, b.val)) {
+        document.getElementById('speaker').innerText = b.speaker || '';
+        document.getElementById('text').innerText    = b.text;
+        document.getElementById('nextBtn').style.display = 'block';
+        return true;
+      }
+      return false;
+    case 'if_go_to_scene':
+      if (evalCond(b.var, b.op, b.val)) { goToScene(b.target); return true; }
+      return false;
+    case 'repeat_times': {
+      const times = Math.max(0, Math.min(100, Math.floor(Number(b.times) || 0)));
+      if (times > 0 && Array.isArray(b.actions) && b.actions.length > 0) {
+        const expanded = [];
+        for (let i = 0; i < times; i++) {
+          expanded.push(...b.actions);
+        }
+        execQueue.splice(execIndex, 0, ...expanded);
+      }
+      return false;
+    }
+    case 'go_to_scene':
+      goToScene(b.target);
+      return true;
+    case 'choice':
+      showChoices(b.options);
+      return true;
+    default: return false;
+  }
+}
+
+goToScene(GAME.first);
+</script>
+</body>
+</html>
